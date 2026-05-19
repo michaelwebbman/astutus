@@ -1,0 +1,561 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const signals = [
+	{
+		label: 'Everyday AI',
+		source: 'Google Blog',
+		date: 'May 12, 2026',
+		title: 'Gemini Intelligence is moving deeper into Android.',
+		summary:
+			'Google announced Gemini Intelligence for Android, with features meant to automate multi-step tasks, summarize web content, help with forms, and work across phones and other devices over time.',
+		why:
+			'AI is becoming less like a separate app and more like a layer inside everyday devices.',
+		question: 'What tasks would I actually trust my phone to do for me, and where should I still confirm first?',
+		href: 'https://blog.google/products-and-platforms/platforms/android/gemini-intelligence/',
+	},
+	{
+		label: 'Work AI',
+		source: 'Anthropic',
+		date: 'May 14, 2026',
+		title: 'PwC is expanding its use of Claude across enterprise work.',
+		summary:
+			'Anthropic and PwC announced an expanded alliance around Claude for technology work, deal execution, enterprise functions, and training thousands of professionals.',
+		why:
+			'Large firms are moving from AI experiments toward operating-model changes, which means the training problem becomes as important as the tool itself.',
+		question: 'If AI enters a workflow, who reviews the work, owns the decision, and catches the edge cases?',
+		href: 'https://www.anthropic.com/news/pwc-expanded-partnership',
+	},
+	{
+		label: 'Public benefit',
+		source: 'Anthropic',
+		date: 'May 14, 2026',
+		title: 'Anthropic and the Gates Foundation announced a major AI partnership.',
+		summary:
+			'Anthropic announced a four-year commitment with the Gates Foundation focused on global health, life sciences, education, and economic mobility programs.',
+		why:
+			'This is a reminder that AI value is not only consumer apps and office tools. The hard question is whether AI can be deployed where the need is high and the incentives are different.',
+		question: 'What would make an AI project genuinely useful for people who are not already well served by technology?',
+		href: 'https://www.anthropic.com/news/gates-foundation-partnership',
+	},
+	{
+		label: 'Consumer AI',
+		source: 'OpenAI',
+		date: 'May 15, 2026',
+		title: 'OpenAI is exploring a personal finance experience in ChatGPT.',
+		summary:
+			'OpenAI shared work around a personal finance experience, signaling that AI assistants may keep moving into everyday planning, comparison, and decision support.',
+		why:
+			'Personal finance is useful, sensitive, and easy to over-trust. The value is not just faster answers; it is whether people understand the assumptions behind the advice.',
+		question: 'Would I treat this as financial advice, or as a starting point that still needs verification?',
+		href: 'https://openai.com/news/',
+	},
+	{
+		label: 'AI safety',
+		source: 'OpenAI',
+		date: 'May 14, 2026',
+		title: 'OpenAI says it is improving how ChatGPT recognizes sensitive conversations.',
+		summary:
+			'OpenAI described work to help ChatGPT better recognize context in sensitive conversations, including when someone may need a more careful response.',
+		why:
+			'As AI tools become everyday companions, tone and context are not just polish. They are part of whether the tool is appropriate for vulnerable moments.',
+		question: 'When should an AI assistant answer, slow down, or point someone toward human help?',
+		href: 'https://openai.com/news/',
+	},
+	{
+		label: 'Enterprise AI',
+		source: 'Microsoft WorkLab',
+		date: 'May 6, 2026',
+		title: 'Microsoft is framing the “frontier firm” around humans plus agents.',
+		summary:
+			'Microsoft’s 2026 Work Trend Index describes organizations where people direct AI agents, redesign work, and build new habits around delegation and oversight.',
+		why:
+			'This is the workplace version of the big AI question: not “can the tool do it?” but “how does the work change when the tool can do more?”',
+		question: 'What work should be delegated, what should be reviewed, and what should stay human-led?',
+		href: 'https://www.microsoft.com/en-us/worklab/work-trend-index/2026/frontier-firm',
+	},
+	{
+		label: 'Research AI',
+		source: 'Google Research',
+		date: 'May 7, 2026',
+		title: 'Google is using AI co-scientist ideas to accelerate discovery.',
+		summary:
+			'Google Research highlighted “Googlebook,” a system connected to AI-driven discovery and its broader AI co-scientist work.',
+		why:
+			'Scientific AI is exciting because it can expand what researchers try. It is also a reminder that discovery still needs evidence, testing, and domain judgment.',
+		question: 'Is the AI generating ideas, validating them, or being treated as if it already proved something?',
+		href: 'https://research.google/blog/googlebook-accelerating-ai-driven-discovery-with-googles-ai-co-scientist/',
+	},
+];
+
+const tickerItems = signals.map((signal) => `${signal.label}: ${signal.title}`);
+
+const filters = [
+	'What changed?',
+	'Who is affected?',
+	'What is still unclear?',
+	'What would I verify first?',
+	'Is this useful now, later, or mostly hype?',
+];
+---
+
+<Layout
+	title="AI News | astutus.ai"
+	description="AI news notes that turn headlines into practical questions, risks, and judgment."
+>
+	<main class="news-shell">
+		<nav class="topbar" aria-label="Primary">
+			<a class="brand" href="/" aria-label="astutus.ai home">
+				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
+			</a>
+			<div class="nav-actions">
+				<a href="/">Home</a>
+				<a href="/learn/">Training</a>
+				<a href="/news/">News</a>
+				<a href="/articles/">Articles</a>
+				<a href="/small-business/">Business</a>
+				<a href="/#framework">ASTUTE</a>
+			</div>
+		</nav>
+
+		<header class="news-hero">
+			<div>
+				<p class="eyebrow">AI news room</p>
+				<h1>AI news without the fog machine.</h1>
+				<p>
+					Astutus news is not built to chase every headline. It is built to ask what changed,
+					why it matters, what is still unknown, and what a normal person should do with the information.
+				</p>
+			</div>
+			<aside class="professor-note">
+				<img src="/quinn-questioning.png" alt="Quinn asking what the AI news means" />
+				<p class="lesson-kicker">Quinn's first question</p>
+				<p>“Does this help me make a better decision, or is it just louder than yesterday?”</p>
+			</aside>
+		</header>
+
+		<section class="ticker-shell" aria-label="AI news ticker">
+			<div class="ticker-label">Signal watch</div>
+			<div class="ticker-window">
+				<div class="ticker-track">
+					{
+						[...tickerItems, ...tickerItems].map((item) => (
+							<span>{item}</span>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="signals-title">
+			<div class="section-heading">
+				<p class="eyebrow">Current signals</p>
+				<h2 id="signals-title">Seven AI stories worth watching.</h2>
+				<p>
+					Updated May 16, 2026. These are starter notes for V1; each one links back to the source
+					so readers can check the original.
+				</p>
+			</div>
+			<div class="signal-list">
+				{
+					signals.map((signal) => (
+						<article class="signal-card">
+							<div class="signal-meta">
+								<span>{signal.label}</span>
+								<span>{signal.source}</span>
+								<span>{signal.date}</span>
+							</div>
+							<h3>{signal.title}</h3>
+							<p>{signal.summary}</p>
+							<div class="read-box">
+								<strong>Professor Tutus' read</strong>
+								<p>{signal.why}</p>
+							</div>
+							<div class="question-box">
+								<strong>Quinn asks</strong>
+								<p>{signal.question}</p>
+							</div>
+							<a href={signal.href}>Read source</a>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section filter-section" aria-labelledby="filter-title">
+			<div>
+				<p class="eyebrow">ASTUTE news filter</p>
+				<h2 id="filter-title">How each story gets broken down.</h2>
+			</div>
+			<ul>
+				{filters.map((filter) => <li>{filter}</li>)}
+			</ul>
+		</section>
+
+		<NewsletterSignup
+			context="news"
+			kicker="Weekly AI briefing"
+			title="One calm AI news note each week."
+			copy="Useful AI news, Professor Tutus' read, Quinn's question, and one practical thing to try."
+		/>
+	</main>
+</Layout>
+
+<style>
+	.news-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 12px;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 10px;
+		border: 1px solid rgba(103, 119, 143, 0.18);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.07);
+		backdrop-filter: blur(16px);
+	}
+
+	.brand {
+		width: min(500px, 48vw);
+		padding: 6px 8px;
+	}
+
+	.brand-lockup {
+		display: block;
+		width: 100%;
+		height: 82px;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	.nav-actions {
+		display: flex;
+		gap: 8px;
+		padding: 4px;
+		border: 1px solid rgba(103, 119, 143, 0.14);
+		border-radius: 8px;
+		background: rgba(248, 251, 255, 0.78);
+	}
+
+	.nav-actions a {
+		padding: 9px 12px;
+		color: #3f4d63;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+	.nav-actions a:hover,
+	.nav-actions a:focus-visible {
+		color: #ff7a18;
+	}
+
+	.news-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+		gap: 42px;
+		align-items: end;
+		padding: 86px 0 54px;
+	}
+
+	.eyebrow,
+	.lesson-kicker {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 8vw, 88px);
+		line-height: 0.95;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 0.98;
+	}
+
+	h3 {
+		margin-bottom: 12px;
+		color: #071a35;
+		font-size: clamp(26px, 4vw, 42px);
+		line-height: 1;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+
+	.professor-note,
+	.signal-card,
+	.filter-section {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.professor-note {
+		padding: 24px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.8)),
+			radial-gradient(circle at 0 0, rgba(20, 127, 240, 0.13), transparent 12rem);
+	}
+
+	.professor-note img {
+		display: block;
+		width: 112px;
+		height: 120px;
+		margin-bottom: 18px;
+		object-fit: contain;
+		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
+	}
+
+	.professor-note p:last-child,
+	.read-box p,
+	.question-box p {
+		margin-bottom: 0;
+	}
+
+	.ticker-shell {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 0;
+		overflow: hidden;
+		border: 1px solid rgba(20, 127, 240, 0.18);
+		background:
+			linear-gradient(90deg, #071a35, #123b69 48%, #ff7a18);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.12);
+	}
+
+	.ticker-label {
+		position: relative;
+		z-index: 2;
+		align-self: stretch;
+		display: grid;
+		place-items: center;
+		padding: 14px 16px;
+		background: #071a35;
+		color: #ffffff;
+		font-size: 13px;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.ticker-window {
+		overflow: hidden;
+		mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+	}
+
+	.ticker-track {
+		display: flex;
+		width: max-content;
+		animation: ticker-scroll 46s linear infinite;
+	}
+
+	.ticker-shell:hover .ticker-track,
+	.ticker-shell:focus-within .ticker-track {
+		animation-play-state: paused;
+	}
+
+	.ticker-track span {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		padding: 0 26px;
+		color: #ffffff;
+		font-size: 15px;
+		font-weight: 800;
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	.ticker-track span::before {
+		content: '';
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #7ed7ff;
+		box-shadow: 0 0 18px rgba(126, 215, 255, 0.72);
+	}
+
+	@keyframes ticker-scroll {
+		from {
+			transform: translateX(0);
+		}
+
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ticker-track {
+			animation: none;
+			flex-wrap: wrap;
+			width: auto;
+			gap: 8px;
+			padding: 10px;
+		}
+
+		.ticker-track span {
+			padding: 8px 10px;
+		}
+	}
+
+	.section {
+		padding: 46px 0;
+	}
+
+	.section-heading {
+		max-width: 860px;
+		margin-bottom: 24px;
+	}
+
+	.signal-list {
+		display: grid;
+		gap: 16px;
+	}
+
+	.signal-card {
+		display: grid;
+		gap: 18px;
+		padding: 28px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 251, 255, 0.82)),
+			radial-gradient(circle at 100% 0%, rgba(20, 127, 240, 0.07), transparent 16rem);
+	}
+
+	.signal-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.signal-meta span {
+		padding: 8px 10px;
+		background: #eef6ff;
+		color: #071a35;
+		font-size: 13px;
+		font-weight: 850;
+	}
+
+	.read-box,
+	.question-box {
+		padding: 16px;
+		background: #f5f9ff;
+	}
+
+	.question-box {
+		background: #fff8f1;
+	}
+
+	.read-box strong,
+	.question-box strong {
+		display: block;
+		margin-bottom: 8px;
+		color: #071a35;
+	}
+
+	.signal-card a {
+		justify-self: start;
+		padding: 12px 14px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.signal-card a:hover,
+	.signal-card a:focus-visible {
+		background: #ff7a18;
+	}
+
+	.filter-section {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+		gap: 28px;
+		align-items: start;
+		padding: 30px;
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(238, 246, 255, 0.82)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.13), transparent 14rem);
+	}
+
+	.filter-section ul {
+		display: grid;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.filter-section li {
+		padding: 10px 12px;
+		background: rgba(255, 255, 255, 0.78);
+		color: #3f4d63;
+		font-weight: 750;
+	}
+
+	@media (max-width: 900px) {
+		.news-hero,
+		.ticker-shell,
+		.filter-section {
+			grid-template-columns: 1fr;
+		}
+
+		.ticker-label {
+			justify-content: start;
+			place-items: center start;
+		}
+
+		.topbar,
+		.nav-actions {
+			align-items: flex-start;
+		}
+
+		.topbar {
+			flex-direction: column;
+		}
+
+		.brand,
+		.nav-actions {
+			width: 100%;
+		}
+
+		.nav-actions {
+			overflow-x: auto;
+		}
+	}
+</style>

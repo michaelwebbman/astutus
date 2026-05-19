@@ -1,0 +1,375 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const featuredArticles = [
+	{
+		kicker: 'Start here',
+		title: 'AI acronyms you actually need to know',
+		copy: 'A plain-English guide to the terms that show up in AI news, work conversations, product demos, and everyday tool use.',
+		href: '/articles/ai-acronyms/',
+		level: 'Everyday to power user',
+	},
+	{
+		kicker: 'Prompting basics',
+		title: 'What is prompting, and why does it matter?',
+		copy: 'A simple explanation of prompts, why clear requests produce better AI output, and what prompting can and cannot fix.',
+		href: '/articles/what-is-prompting/',
+		level: 'Everyday user',
+	},
+	{
+		kicker: 'Prompting guide',
+		title: 'How to write better AI prompts',
+		copy: 'Best practices, weak-versus-better examples, and a reusable prompt template for work and everyday use.',
+		href: '/articles/prompting-best-practices/',
+		level: 'Practical user',
+	},
+	{
+		kicker: 'Coming next',
+		title: 'What is an AI agent?',
+		copy: 'What people mean when they say agent, where the term gets fuzzy, and what to ask before trusting one.',
+		href: '/articles/',
+		level: 'Practical user',
+	},
+	{
+		kicker: 'Coming next',
+		title: 'What is RAG, and why does it matter?',
+		copy: 'A pointed explainer on AI that uses your documents or outside sources instead of answering from memory alone.',
+		href: '/articles/',
+		level: 'Practical to power user',
+	},
+];
+
+const articleTypes = [
+	{
+		title: 'Plain-English explainers',
+		copy: 'Short articles that define what a thing is, why it matters, and what people usually misunderstand.',
+	},
+	{
+		title: 'Acronym guides',
+		copy: 'Terms grouped by audience level so readers do not have to learn every technical word at once.',
+	},
+	{
+		title: 'Decision primers',
+		copy: 'Practical guides for choosing tools, reading claims, and knowing when to slow down.',
+	},
+];
+---
+
+<Layout
+	title="Articles | astutus.ai"
+	description="Plain-English AI articles, acronym guides, and explainers for better AI judgment."
+>
+	<main class="articles-shell">
+		<nav class="topbar" aria-label="Primary">
+			<a class="brand" href="/" aria-label="astutus.ai home">
+				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
+			</a>
+			<div class="nav-actions">
+				<a href="/">Home</a>
+				<a href="/learn/">Training</a>
+				<a href="/news/">News</a>
+				<a href="/articles/">Articles</a>
+				<a href="/small-business/">Business</a>
+				<a href="/#framework">ASTUTE</a>
+			</div>
+		</nav>
+
+		<header class="articles-hero">
+			<div>
+				<p class="eyebrow">Astutus articles</p>
+				<h1>Clear AI explainers for people who have things to do.</h1>
+				<p>
+					Training gives you quick checks. News gives you signals. Articles explain the words,
+					ideas, and claims that keep showing up so you can follow the conversation without pretending.
+				</p>
+			</div>
+			<aside class="quinn-note">
+				<img src="/quinn-studying.png" alt="Quinn studying AI terms" />
+				<p class="lesson-kicker">Quinn’s note</p>
+				<p>“If a term makes the room feel smarter but the decision less clear, we should define it.”</p>
+			</aside>
+		</header>
+
+		<section class="section" aria-labelledby="featured-title">
+			<div class="section-heading">
+				<p class="eyebrow">Featured explainers</p>
+				<h2 id="featured-title">Start with the words people throw around.</h2>
+			</div>
+			<div class="article-grid">
+				{
+					featuredArticles.map((article) => (
+						<article class="article-card">
+							<p class="lesson-kicker">{article.kicker}</p>
+							<h3>{article.title}</h3>
+							<p>{article.copy}</p>
+							<div class="article-footer">
+								<span>{article.level}</span>
+								<a href={article.href}>Read article</a>
+							</div>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section type-section" aria-labelledby="type-title">
+			<div>
+				<p class="eyebrow">What articles do</p>
+				<h2 id="type-title">More than definitions.</h2>
+			</div>
+			<div class="type-grid">
+				{
+					articleTypes.map((type) => (
+						<article>
+							<h3>{type.title}</h3>
+							<p>{type.copy}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<NewsletterSignup
+			context="articles"
+			kicker="Weekly explainers"
+			title="Get one useful AI explainer each week."
+			copy="A calm weekly briefing with plain-English AI terms, practical prompts, and the stories worth understanding."
+		/>
+	</main>
+</Layout>
+
+<style>
+	.articles-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 12px;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 10px;
+		border: 1px solid rgba(103, 119, 143, 0.18);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.07);
+		backdrop-filter: blur(16px);
+	}
+
+	.brand {
+		width: min(500px, 48vw);
+		padding: 6px 8px;
+	}
+
+	.brand-lockup {
+		display: block;
+		width: 100%;
+		height: 82px;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	.nav-actions {
+		display: flex;
+		gap: 8px;
+		padding: 4px;
+		border: 1px solid rgba(103, 119, 143, 0.14);
+		border-radius: 8px;
+		background: rgba(248, 251, 255, 0.78);
+	}
+
+	.nav-actions a {
+		padding: 9px 12px;
+		color: #3f4d63;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+	.nav-actions a:hover,
+	.nav-actions a:focus-visible {
+		color: #ff7a18;
+	}
+
+	.articles-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+		gap: 42px;
+		align-items: end;
+		padding: 86px 0 54px;
+	}
+
+	.eyebrow,
+	.lesson-kicker {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 8vw, 88px);
+		line-height: 0.95;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 0.98;
+	}
+
+	h3 {
+		margin-bottom: 12px;
+		color: #071a35;
+		font-size: 26px;
+		line-height: 1.08;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+
+	.quinn-note,
+	.article-card,
+	.type-section article {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.quinn-note {
+		padding: 24px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.8)),
+			radial-gradient(circle at 0 0, rgba(20, 127, 240, 0.13), transparent 12rem);
+	}
+
+	.quinn-note img {
+		display: block;
+		width: 112px;
+		height: 120px;
+		margin-bottom: 18px;
+		object-fit: contain;
+		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
+	}
+
+	.section {
+		padding: 46px 0;
+	}
+
+	.section-heading {
+		max-width: 860px;
+		margin-bottom: 24px;
+	}
+
+	.article-grid,
+	.type-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+	}
+
+	.article-card {
+		display: grid;
+		align-content: space-between;
+		gap: 24px;
+		min-height: 360px;
+		padding: 26px;
+	}
+
+	.article-footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.article-footer span {
+		padding: 9px 10px;
+		background: #eef6ff;
+		color: #071a35;
+		font-size: 13px;
+		font-weight: 850;
+	}
+
+	.article-footer a {
+		padding: 11px 13px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.article-footer a:hover,
+	.article-footer a:focus-visible {
+		background: #ff7a18;
+	}
+
+	.type-section {
+		display: grid;
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+		gap: 28px;
+		align-items: start;
+	}
+
+	.type-section article {
+		padding: 22px;
+		background: #f8fbff;
+	}
+
+	.type-section article p,
+	.quinn-note p:last-child {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 900px) {
+		.articles-hero,
+		.article-grid,
+		.type-section,
+		.type-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.topbar,
+		.nav-actions {
+			align-items: flex-start;
+		}
+
+		.topbar {
+			flex-direction: column;
+		}
+
+		.brand,
+		.nav-actions {
+			width: 100%;
+		}
+
+		.nav-actions {
+			overflow-x: auto;
+		}
+	}
+</style>

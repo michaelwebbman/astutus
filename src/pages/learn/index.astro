@@ -1,0 +1,629 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const featuredLesson = {
+	kicker: 'Lesson 1',
+	title: 'Can I trust this AI answer?',
+	copy: 'A 5-minute start-here lesson on checking context, claims, and confidence before you act on an AI response.',
+	href: '/learn/trustworthy-ai/',
+	status: 'Ready',
+	meta: '5 minutes · 3-question check',
+};
+
+const readyLessons = [
+	featuredLesson,
+	{
+		kicker: 'Lesson 2',
+		title: 'What should I never put into AI?',
+		copy: 'A quick privacy and judgment check for work details, personal data, documents, and sensitive questions.',
+		href: '/learn/ai-privacy/',
+		status: 'Ready',
+		meta: '5 minutes · 3-question check',
+	},
+	{
+		kicker: 'Lesson 3',
+		title: 'How do I spot AI hype?',
+		copy: 'A calmer way to separate useful capability from vague promises, polished demos, and inflated claims.',
+		href: '/learn/spot-ai-hype/',
+		status: 'Ready',
+		meta: '5 minutes · 3-question check',
+	},
+];
+
+const lessonTracks = [
+	{
+		label: 'Foundations',
+		title: 'Understand AI before you trust it.',
+		copy: 'Short lessons for the questions people ask first: what AI can do, where it fails, and how to check it.',
+		items: ['Trustworthy answers', 'Privacy basics', 'AI hype signals'],
+	},
+	{
+		label: 'Workflows',
+		title: 'Use AI where it actually helps.',
+		copy: 'Practical guidance for deciding what to draft, summarize, compare, automate, or keep human-led.',
+		items: ['Automation fit', 'Better prompts', 'Review habits'],
+	},
+	{
+		label: 'Everyday AI',
+		title: 'Make better daily decisions with AI.',
+		copy: 'Plain-language lessons for personal research, home projects, planning, shopping, and family tech choices.',
+		items: ['Safer questions', 'Useful comparisons', 'When to double-check'],
+	},
+];
+
+const upcomingLessons = [
+	{
+		kicker: 'Lesson 4',
+		title: 'When should I automate with AI?',
+		copy: 'A practical way to decide what should be automated, assisted, or left to human judgment.',
+		status: 'Planned',
+	},
+	{
+		kicker: 'Lesson 5',
+		title: 'What should a human still decide?',
+		copy: 'A short guide to strategy, taste, ethics, context, and accountability when AI is part of the workflow.',
+		status: 'Planned',
+	},
+];
+
+const trainingLoop = [
+	{
+		label: 'Ask',
+		image: '/quinn-questioning.png',
+		alt: 'Quinn asking a question',
+		copy: 'Start with the real question a curious person would ask.',
+	},
+	{
+		label: 'Explain',
+		image: '/professor-tutus.png',
+		alt: 'Professor Tutus explaining an AI lesson',
+		copy: 'Professor Tutus turns the answer into a clear takeaway, with limits included.',
+	},
+	{
+		label: 'Study',
+		image: '/quinn-studying.png',
+		alt: 'Quinn studying with a laptop',
+		copy: 'Learn the idea in plain language with Professor Tutus nearby.',
+	},
+	{
+		label: 'Pass',
+		image: '/quinn-passing.png',
+		alt: 'Quinn passing a quick check',
+		copy: 'Answer a tiny quiz and leave with one useful habit.',
+	},
+];
+
+const newsSignals = [
+	{
+		label: "Professor Tutus' read",
+		title: 'What changed, and why it matters.',
+		copy: 'A short plain-language breakdown of the AI story behind the headline: who is affected, what is still unclear, and what to watch next.',
+	},
+	{
+		label: "Quinn's question",
+		title: 'What should a normal person ask?',
+		copy: 'One practical question for work, home, or daily use so news does not stay abstract.',
+	},
+	{
+		label: 'ASTUTE check',
+		title: 'Useful, risky, or mostly hype?',
+		copy: 'A quick lens for sorting AI announcements into real value, wait-and-see, or marketing noise.',
+	},
+];
+---
+
+<Layout
+	title="AI Training | astutus.ai"
+	description="Short AI training paths with Quinn, Professor Tutus, and quick checks for better AI judgment."
+>
+	<main class="learn-shell">
+		<nav class="topbar" aria-label="Primary">
+			<a class="brand" href="/" aria-label="astutus.ai home">
+				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
+			</a>
+			<div class="nav-actions">
+				<a href="/">Home</a>
+				<a href="/start-here/">Start Here</a>
+				<a href="/learn/">Training</a>
+				<a href="/news/">News</a>
+				<a href="/articles/">Articles</a>
+				<a href="/small-business/">Business</a>
+				<a href="/#framework">ASTUTE</a>
+			</div>
+		</nav>
+
+		<section class="training-hero">
+			<div class="hero-copy">
+				<p class="eyebrow">Astutus training</p>
+				<h1>Short AI lessons with quick checks.</h1>
+				<p>
+					Learn the useful parts of AI without getting buried in jargon. Quinn asks the question,
+					Professor Tutus makes it clear, and each lesson ends with a small check you can pass.
+				</p>
+				<a class="hero-link" href="/start-here/">New to AI? Follow the Start Here path</a>
+			</div>
+			<aside class="start-card" aria-labelledby="start-title">
+				<p class="lesson-kicker">{featuredLesson.kicker}</p>
+				<h2 id="start-title">{featuredLesson.title}</h2>
+				<p>{featuredLesson.copy}</p>
+				<div class="lesson-meta">
+					<span>{featuredLesson.status}</span>
+					<span>{featuredLesson.meta}</span>
+				</div>
+				<a href={featuredLesson.href}>Start here</a>
+			</aside>
+		</section>
+
+		<section class="section loop-section" aria-labelledby="loop-title">
+			<div class="section-heading">
+				<p class="eyebrow">The learning loop</p>
+				<h2 id="loop-title">Every test follows the same simple rhythm.</h2>
+				<p>Ask, explain, study, then pass a quick check.</p>
+			</div>
+			<div class="loop-grid">
+				{
+					trainingLoop.map((step) => (
+						<article class="loop-card">
+							<img src={step.image} alt={step.alt} />
+							<p class="lesson-kicker">{step.label}</p>
+							<p>{step.copy}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="paths-title">
+			<div class="section-heading compact">
+				<p class="eyebrow">Training paths</p>
+				<h2 id="paths-title">A place for more than one quiz.</h2>
+				<p>
+					V1 can start simple: a few short lessons grouped by how people actually use AI at work,
+					at home, and in daily decisions.
+				</p>
+			</div>
+			<div class="path-grid">
+				{
+					lessonTracks.map((track) => (
+						<article class="path-card">
+							<p class="lesson-kicker">{track.label}</p>
+							<h3>{track.title}</h3>
+							<p>{track.copy}</p>
+							<ul>
+								{track.items.map((item) => <li>{item}</li>)}
+							</ul>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section news-section" aria-labelledby="news-title">
+			<div class="news-header">
+				<div>
+					<p class="eyebrow">AI news room</p>
+					<h2 id="news-title">News that turns into judgment.</h2>
+					<p>
+						Not every AI headline needs panic or excitement. This section can become a weekly
+						place to translate big AI stories into simple questions, practical risks, and useful next steps.
+					</p>
+				</div>
+				<div class="news-note">
+					<span>V1 format</span>
+					<p>Static weekly notes now. A live feed can come later if it actually helps.</p>
+					<a href="/news/">Open news room</a>
+				</div>
+			</div>
+			<div class="news-grid">
+				{
+					newsSignals.map((item) => (
+						<article class="news-card">
+							<p class="lesson-kicker">{item.label}</p>
+							<h3>{item.title}</h3>
+							<p>{item.copy}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section" aria-labelledby="lessons-title">
+			<div class="section-heading compact">
+				<p class="eyebrow">Lesson queue</p>
+				<h2 id="lessons-title">What comes next.</h2>
+			</div>
+			<div class="lesson-list">
+				{
+					readyLessons.map((lesson) => (
+						<article class="lesson-row is-ready">
+							<div>
+								<p class="lesson-kicker">{lesson.kicker}</p>
+								<h3>{lesson.title}</h3>
+								<p>{lesson.copy}</p>
+							</div>
+							<a href={lesson.href}>Open lesson</a>
+						</article>
+					))
+				}
+				{
+					upcomingLessons.map((lesson) => (
+						<article class="lesson-row">
+							<div>
+								<p class="lesson-kicker">{lesson.kicker}</p>
+								<h3>{lesson.title}</h3>
+								<p>{lesson.copy}</p>
+							</div>
+							<span>{lesson.status}</span>
+						</article>
+					))
+				}
+			</div>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	.learn-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 12px;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 10px;
+		border: 1px solid rgba(103, 119, 143, 0.18);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.07);
+		backdrop-filter: blur(16px);
+	}
+
+	.brand {
+		width: min(520px, 54vw);
+		padding: 6px 8px;
+	}
+
+	.brand-lockup {
+		display: block;
+		width: 100%;
+		height: 86px;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	.nav-actions {
+		display: flex;
+		gap: 8px;
+		padding: 4px;
+		border: 1px solid rgba(103, 119, 143, 0.14);
+		border-radius: 8px;
+		background: rgba(248, 251, 255, 0.78);
+	}
+
+	.nav-actions a {
+		padding: 9px 12px;
+		color: #3f4d63;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+	.nav-actions a:hover,
+	.nav-actions a:focus-visible {
+		color: #ff7a18;
+	}
+
+	.training-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+		gap: 42px;
+		align-items: end;
+		padding: 86px 0 62px;
+	}
+
+	.hero-copy {
+		max-width: 760px;
+	}
+
+	.eyebrow,
+	.lesson-kicker {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 8vw, 88px);
+		line-height: 0.95;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 0.98;
+	}
+
+	h3 {
+		margin-bottom: 10px;
+		color: #071a35;
+		font-size: 26px;
+		line-height: 1.08;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+
+	.start-card,
+	.loop-card,
+	.path-card,
+	.news-card,
+	.news-note,
+	.lesson-row {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.start-card {
+		padding: 28px;
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(248, 251, 255, 0.88)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.14), transparent 12rem);
+	}
+
+	.lesson-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 22px 0;
+	}
+
+	.lesson-meta span {
+		padding: 8px 10px;
+		background: #eef6ff;
+		color: #071a35;
+		font-size: 13px;
+		font-weight: 850;
+	}
+
+	.start-card a,
+	.lesson-row a,
+	.hero-link {
+		display: inline-flex;
+		padding: 12px 14px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.start-card a:hover,
+	.start-card a:focus-visible,
+	.lesson-row a:hover,
+	.lesson-row a:focus-visible,
+	.hero-link:hover,
+	.hero-link:focus-visible {
+		background: #ff7a18;
+	}
+
+	.hero-link {
+		margin-top: 12px;
+	}
+
+	.section {
+		padding: 46px 0;
+	}
+
+	.section-heading {
+		max-width: 760px;
+		margin-bottom: 24px;
+	}
+
+	.section-heading.compact {
+		max-width: 860px;
+	}
+
+	.loop-grid,
+	.path-grid,
+	.news-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 16px;
+	}
+
+	.loop-grid {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.loop-card {
+		display: grid;
+		align-content: start;
+		min-height: 280px;
+		padding: 24px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 251, 255, 0.78)),
+			radial-gradient(circle at 0 0, rgba(20, 127, 240, 0.1), transparent 12rem);
+	}
+
+	.loop-card img {
+		display: block;
+		width: 100%;
+		height: 138px;
+		margin-bottom: 18px;
+		object-fit: contain;
+		object-position: center bottom;
+		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
+	}
+
+	.loop-card p:last-child,
+	.path-card p,
+	.lesson-row p {
+		margin-bottom: 0;
+	}
+
+	.path-card {
+		padding: 26px;
+	}
+
+	.path-card ul {
+		display: grid;
+		gap: 8px;
+		margin: 22px 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.path-card li {
+		padding: 10px 12px;
+		background: #f5f9ff;
+		color: #3f4d63;
+		font-weight: 750;
+	}
+
+	.news-section {
+		margin: 22px 0;
+		padding: 38px;
+		border: 1px solid rgba(20, 127, 240, 0.14);
+		background:
+			linear-gradient(135deg, rgba(238, 246, 255, 0.86), rgba(255, 248, 241, 0.72)),
+			radial-gradient(circle at 100% 10%, rgba(20, 127, 240, 0.13), transparent 18rem);
+	}
+
+	.news-header {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(240px, 320px);
+		gap: 24px;
+		align-items: end;
+		margin-bottom: 24px;
+	}
+
+	.news-note {
+		padding: 18px;
+		background: rgba(255, 255, 255, 0.72);
+	}
+
+	.news-note span {
+		display: block;
+		margin-bottom: 8px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.news-note p,
+	.news-card p:last-child {
+		margin-bottom: 0;
+	}
+
+	.news-note a {
+		display: inline-flex;
+		margin-top: 14px;
+		padding: 10px 12px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.news-note a:hover,
+	.news-note a:focus-visible {
+		background: #ff7a18;
+	}
+
+	.news-card {
+		padding: 22px;
+		background: rgba(255, 255, 255, 0.82);
+	}
+
+	.lesson-list {
+		display: grid;
+		gap: 12px;
+	}
+
+	.lesson-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 24px;
+		align-items: center;
+		padding: 22px;
+	}
+
+	.lesson-row.is-ready {
+		background:
+			linear-gradient(90deg, rgba(255, 255, 255, 0.94), rgba(238, 246, 255, 0.82)),
+			radial-gradient(circle at 100% 20%, rgba(255, 122, 24, 0.13), transparent 14rem);
+	}
+
+	.lesson-row span {
+		padding: 10px 12px;
+		background: #eef4fb;
+		color: #4e5d73;
+		font-weight: 850;
+	}
+
+	@media (max-width: 900px) {
+		.training-hero,
+		.loop-grid,
+		.path-grid,
+		.news-grid,
+		.news-header,
+		.lesson-row {
+			grid-template-columns: 1fr;
+		}
+
+		.topbar,
+		.nav-actions {
+			align-items: flex-start;
+		}
+
+		.topbar {
+			flex-direction: column;
+		}
+
+		.brand,
+		.nav-actions {
+			width: 100%;
+		}
+
+		.nav-actions {
+			overflow-x: auto;
+		}
+
+		.training-hero {
+			padding-top: 54px;
+		}
+
+		.lesson-row a,
+		.lesson-row span {
+			justify-self: start;
+		}
+	}
+</style>

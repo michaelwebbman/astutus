@@ -1,46 +1,57 @@
-# Astro Starter Kit: Basics
+# astutus.ai
+
+A static Astro site for **astutus.ai**, a calm and practical guide to smarter AI judgment.
+
+The site is designed for Cloudflare Pages: mostly static content, optional Pages Function
+support for newsletter capture, and no database/server requirement for V1.
+
+## Local Development
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev:local
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Then open <http://127.0.0.1:4321/>.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+| Command | Action |
+| :-- | :-- |
+| `npm run dev` | Start the local development server |
+| `npm run dev:local` | Start the local server at `127.0.0.1:4321` |
+| `npm run build` | Build the static production site to `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run preview:local` | Preview the production build at `127.0.0.1:4321` |
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+## Cloudflare Pages
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+This site is static and ready for Cloudflare Pages.
 
-## 🧞 Commands
+- Build command: `npm run build`
+- Output directory: `dist`
+- Node version: `22.12.0` or newer
+- Production branch: `main`
 
-All commands are run from the root of the project, from a terminal:
+### Optional Newsletter Capture
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+The newsletter form posts to `/api/newsletter`, implemented as a Cloudflare Pages
+Function in `functions/api/newsletter.js`.
 
-## 👀 Want to learn more?
+To capture emails in Cloudflare, add one of these environment variables:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `BUTTONDOWN_API_KEY` for Buttondown
+- `NEWSLETTER_WEBHOOK_URL` for a generic webhook
+
+Without either variable, the endpoint stays live but returns a “not configured” response.
+
+### Deployment Checklist
+
+1. Push this repo to GitHub.
+2. In Cloudflare, create a new Pages project from the GitHub repo.
+3. Use the Astro preset or set:
+   - Build command: `npm run build`
+   - Output directory: `dist`
+   - Node version: `22.12.0`
+4. Deploy the `main` branch.
+5. Add the custom domain when ready.

@@ -1,0 +1,441 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const useCases = [
+	{
+		title: 'Customer email helper',
+		copy: 'Draft clearer replies, summarize customer concerns, and prepare response options while keeping private details out of the prompt.',
+	},
+	{
+		title: 'Meeting notes to action list',
+		copy: 'Turn messy notes into owners, deadlines, follow-ups, and questions that still need a human decision.',
+	},
+	{
+		title: 'Weekly content planner',
+		copy: 'Generate first-draft ideas for posts, newsletters, FAQs, and local updates without sounding generic.',
+	},
+	{
+		title: 'Proposal draft assistant',
+		copy: 'Convert scope notes into a cleaner first draft for estimates, proposals, or project summaries.',
+	},
+	{
+		title: 'Tool evaluation checklist',
+		copy: 'Compare AI tools by usefulness, privacy, cost, workflow fit, and what still needs review.',
+	},
+];
+
+const cautionItems = [
+	'Customer data and private messages',
+	'Legal, financial, medical, or tax advice',
+	'Fully automated replies that affect trust',
+	'Company details you would not post publicly',
+	'Decisions where accountability matters',
+];
+
+const audience = [
+	'Solo entrepreneurs',
+	'Small business owners',
+	'Local service businesses',
+	'Consultants and freelancers',
+	'Operators and office managers',
+	'Creators with real customer work',
+];
+---
+
+<Layout
+	title="AI for Small Business | astutus.ai"
+	description="Practical AI guidance for small businesses, solo entrepreneurs, and operators who want useful workflows without losing judgment."
+>
+	<main class="business-shell">
+		<nav class="topbar" aria-label="Primary">
+			<a class="brand" href="/" aria-label="astutus.ai home">
+				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
+			</a>
+			<div class="nav-actions">
+				<a href="/">Home</a>
+				<a href="/learn/">Training</a>
+				<a href="/news/">News</a>
+				<a href="/articles/">Articles</a>
+				<a href="/small-business/">Business</a>
+				<a href="/#framework">ASTUTE</a>
+			</div>
+		</nav>
+
+		<header class="business-hero">
+			<div>
+				<p class="eyebrow">Small business AI</p>
+				<h1>Use AI where it helps. Keep judgment where it matters.</h1>
+				<p>
+					Astutus helps small businesses and solo entrepreneurs understand where AI can save time,
+					where it can create risk, and how to start with practical workflows instead of hype.
+				</p>
+				<div class="hero-actions">
+					<a href="/small-business/ai-readiness-checklist/">Read the checklist</a>
+					<a href="#workflows">See workflows</a>
+				</div>
+			</div>
+			<aside class="business-note">
+				<img src="/quinn-studying.png" alt="Quinn studying small business AI workflows" />
+				<p class="lesson-kicker">Professor Tutus’ rule</p>
+				<p>“If AI touches a customer, a dollar, or a promise, keep a human in the loop.”</p>
+			</aside>
+		</header>
+
+		<section class="section audience-section" aria-labelledby="audience-title">
+			<div>
+				<p class="eyebrow">Who this is for</p>
+				<h2 id="audience-title">Practical AI for people wearing too many hats.</h2>
+			</div>
+			<ul>
+				{audience.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section class="section" id="workflows" aria-labelledby="workflows-title">
+			<div class="section-heading">
+				<p class="eyebrow">Starter workflows</p>
+				<h2 id="workflows-title">Start with work that is repeatable, reviewable, and low-drama.</h2>
+				<p>
+					The best first AI workflows are useful enough to save time, but clear enough that you can
+					still review the output before it reaches customers or affects decisions.
+				</p>
+			</div>
+			<div class="workflow-grid">
+				{
+					useCases.map((useCase) => (
+						<article class="workflow-card">
+							<h3>{useCase.title}</h3>
+							<p>{useCase.copy}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section caution-section" aria-labelledby="caution-title">
+			<div>
+				<p class="eyebrow">Be careful with</p>
+				<h2 id="caution-title">The work where trust is easy to lose.</h2>
+				<p>
+					AI can be useful and still be the wrong tool for the moment. Slow down when the output
+					affects privacy, money, legal obligations, health, or customer trust.
+				</p>
+			</div>
+			<ul>
+				{cautionItems.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<section class="section offer-section" aria-labelledby="offer-title">
+			<div>
+				<p class="eyebrow">Ready now</p>
+				<h2 id="offer-title">The Astutus AI Readiness Checklist for Small Business.</h2>
+				<p>
+					Start with a simple readiness check before you buy another tool, paste customer
+					information, or automate work that still needs human judgment.
+				</p>
+				<a class="offer-link" href="/small-business/ai-readiness-checklist/">Open the checklist</a>
+			</div>
+			<div class="offer-list">
+				<span>Workflow fit</span>
+				<span>Privacy pause</span>
+				<span>Tool trust signals</span>
+				<span>Human review points</span>
+			</div>
+		</section>
+
+		<div id="checklist">
+			<NewsletterSignup
+				context="small-business"
+				kicker="Small business checklist"
+				title="Get the printable checklist when it launches."
+				copy="A weekly Astutus note for small businesses: practical workflows, safer prompts, useful AI news, and the downloadable checklist when it is ready."
+			/>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.business-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 12px;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 10px;
+		border: 1px solid rgba(103, 119, 143, 0.18);
+		border-radius: 8px;
+		background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.12);
+		isolation: isolate;
+	}
+
+	.topbar::before {
+		content: "";
+		position: absolute;
+		inset: -18px -100vw -20px;
+		z-index: -1;
+		background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+		pointer-events: none;
+	}
+
+	.brand {
+		width: min(500px, 44vw);
+		padding: 6px 8px;
+	}
+
+	.brand-lockup {
+		display: block;
+		width: 100%;
+		height: 82px;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	.nav-actions {
+		display: flex;
+		gap: 8px;
+		padding: 4px;
+		border: 1px solid rgba(103, 119, 143, 0.14);
+		border-radius: 8px;
+		background: #f8fbff;
+	}
+
+	.nav-actions a {
+		padding: 9px 12px;
+		color: #3f4d63;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+	.nav-actions a:hover,
+	.nav-actions a:focus-visible {
+		color: #ff7a18;
+	}
+
+	.business-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+		gap: 42px;
+		align-items: end;
+		padding: 86px 0 54px;
+	}
+
+	.eyebrow,
+	.lesson-kicker {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 8vw, 88px);
+		line-height: 0.95;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 0.98;
+	}
+
+	h3 {
+		margin-bottom: 12px;
+		color: #071a35;
+		font-size: 25px;
+		line-height: 1.08;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		margin-top: 28px;
+	}
+
+	.hero-actions a {
+		padding: 13px 15px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.hero-actions a:last-child {
+		background: #ffffff;
+		color: #071a35;
+		border: 1px solid rgba(103, 119, 143, 0.22);
+	}
+
+	.hero-actions a:hover,
+	.hero-actions a:focus-visible {
+		background: #ff7a18;
+		color: #ffffff;
+	}
+
+	.business-note,
+	.workflow-card,
+	.audience-section,
+	.caution-section,
+	.offer-section {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.business-note {
+		padding: 24px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.8)),
+			radial-gradient(circle at 0 0, rgba(20, 127, 240, 0.13), transparent 12rem);
+	}
+
+	.business-note img {
+		display: block;
+		width: 112px;
+		height: 120px;
+		margin-bottom: 18px;
+		object-fit: contain;
+		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
+	}
+
+	.section {
+		margin-top: 52px;
+	}
+
+	.section-heading {
+		max-width: 860px;
+		margin-bottom: 24px;
+	}
+
+	.audience-section,
+	.caution-section,
+	.offer-section {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1fr);
+		gap: 28px;
+		align-items: start;
+		padding: 30px;
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(238, 246, 255, 0.82)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.13), transparent 14rem);
+	}
+
+	.workflow-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 14px;
+	}
+
+	.workflow-card {
+		padding: 24px;
+	}
+
+	.audience-section ul,
+	.caution-section ul,
+	.offer-list {
+		display: grid;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.audience-section li,
+	.caution-section li,
+	.offer-list span {
+		padding: 10px 12px;
+		background: rgba(255, 255, 255, 0.78);
+		color: #3f4d63;
+		font-weight: 750;
+	}
+
+	.offer-link {
+		display: inline-flex;
+		margin-top: 22px;
+		padding: 12px 14px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.offer-link:hover,
+	.offer-link:focus-visible {
+		background: #ff7a18;
+		color: #ffffff;
+	}
+
+	.caution-section {
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 241, 0.82)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.12), transparent 14rem);
+	}
+
+	.business-note p:last-child,
+	.workflow-card p,
+	.offer-section p,
+	.caution-section p {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 900px) {
+		.business-hero,
+		.audience-section,
+		.caution-section,
+		.offer-section,
+		.workflow-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.topbar,
+		.nav-actions {
+			align-items: flex-start;
+		}
+
+		.topbar {
+			flex-direction: column;
+		}
+
+		.brand,
+		.nav-actions {
+			width: 100%;
+		}
+
+		.nav-actions {
+			overflow-x: auto;
+		}
+	}
+</style>

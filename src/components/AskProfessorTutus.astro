@@ -1,0 +1,321 @@
+---
+interface Question {
+	label: string;
+	answer: string;
+	quinn: string;
+	href: string;
+	cta: string;
+}
+
+interface Props {
+	context?: string;
+	title?: string;
+	copy?: string;
+}
+
+const {
+	context = 'general',
+	title = 'Ask Professor Tutus',
+	copy = 'Pick a question and get pointed to the best next lesson, article, or checklist.',
+} = Astro.props;
+
+const questions: Question[] = [
+	{
+		label: 'Can I trust this AI answer?',
+		answer:
+			'Start by checking what the AI could know, what it might be guessing, and what you would need to verify before acting.',
+		quinn: 'What would you double-check before sharing this answer with someone else?',
+		href: '/learn/trustworthy-ai/',
+		cta: 'Take the trust lesson',
+	},
+	{
+		label: 'What should I never paste into AI?',
+		answer:
+			'Keep private, sensitive, customer, employee, financial, medical, legal, and personal details out unless you understand the tool settings and risk.',
+		quinn: 'Would you be comfortable if this information appeared in an email thread or public document?',
+		href: '/learn/ai-privacy/',
+		cta: 'Learn the privacy basics',
+	},
+	{
+		label: 'What is prompting?',
+		answer:
+			'A prompt is the request you give AI. Good prompts include the goal, context, constraints, and how you want the answer checked.',
+		quinn: 'What are you trying to get the AI to help you decide, draft, compare, or understand?',
+		href: '/articles/what-is-prompting/',
+		cta: 'Read the prompting explainer',
+	},
+	{
+		label: 'How do I write a better prompt?',
+		answer:
+			'Give the AI a role, explain the situation, define the output, add examples if useful, and ask it to note uncertainty or assumptions.',
+		quinn: 'What would make the answer easier for you to review?',
+		href: '/articles/prompting-best-practices/',
+		cta: 'See prompt examples',
+	},
+	{
+		label: 'Is this AI tool worth trying?',
+		answer:
+			'Look for a real workflow fit: useful output, clear data controls, reasonable cost, easy review, and a problem you already have.',
+		quinn: 'Would this tool save time on a task you repeat, or is it mostly interesting?',
+		href: '/learn/spot-ai-hype/',
+		cta: 'Spot AI hype',
+	},
+	{
+		label: 'How should a small business start?',
+		answer:
+			'Start with repeatable, reviewable work like drafts, summaries, FAQs, meeting notes, and content ideas before customer-facing automation.',
+		quinn: 'Where could AI help without touching private data, money, or customer trust first?',
+		href: '/small-business/ai-readiness-checklist/',
+		cta: 'Use the readiness checklist',
+	},
+];
+
+const panelId = `ask-professor-${context}`;
+---
+
+<section class="ask-panel" id={panelId} aria-labelledby={`${panelId}-title`} data-ask-professor>
+	<div class="ask-intro">
+		<div class="ask-character">
+			<img src="/professor-tutus.png" alt="Professor Tutus" />
+		</div>
+		<div>
+			<p class="ask-kicker">Guided answers</p>
+			<h2 id={`${panelId}-title`}>{title}</h2>
+			<p>{copy}</p>
+		</div>
+	</div>
+
+	<div class="ask-layout">
+		<div class="question-list" aria-label="Questions for Professor Tutus">
+			{
+				questions.map((question, index) => (
+					<button type="button" class={index === 0 ? 'is-active' : ''} data-question-index={index}>
+						{question.label}
+					</button>
+				))
+			}
+		</div>
+
+		<article class="answer-card" aria-live="polite">
+			<p class="answer-label">Professor Tutus says</p>
+			<h3 data-answer-title>{questions[0].label}</h3>
+			<p data-answer-copy>{questions[0].answer}</p>
+			<div class="quinn-followup">
+				<img src="/quinn-questioning.png" alt="Quinn asking a follow-up question" />
+				<div>
+					<p class="answer-label">Quinn asks</p>
+					<p data-quinn-copy>{questions[0].quinn}</p>
+				</div>
+			</div>
+			<a href={questions[0].href} data-answer-link>{questions[0].cta}</a>
+		</article>
+	</div>
+</section>
+
+<script is:inline define:vars={{ questions }}>
+	document.querySelectorAll('[data-ask-professor]').forEach((panel) => {
+		if (panel.dataset.ready === 'true') {
+			return;
+		}
+
+		panel.dataset.ready = 'true';
+
+		const buttons = Array.from(panel.querySelectorAll('[data-question-index]'));
+		const title = panel.querySelector('[data-answer-title]');
+		const copy = panel.querySelector('[data-answer-copy]');
+		const quinn = panel.querySelector('[data-quinn-copy]');
+		const link = panel.querySelector('[data-answer-link]');
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const question = questions[Number(button.dataset.questionIndex)];
+
+				buttons.forEach((item) => item.classList.remove('is-active'));
+				button.classList.add('is-active');
+
+				title.textContent = question.label;
+				copy.textContent = question.answer;
+				quinn.textContent = question.quinn;
+				link.href = question.href;
+				link.textContent = question.cta;
+			});
+		});
+	});
+</script>
+
+<style>
+	.ask-panel {
+		margin: 54px 0;
+		padding: 30px;
+		border: 1px solid rgba(103, 119, 143, 0.16);
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(238, 246, 255, 0.88)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.12), transparent 18rem);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.09);
+	}
+
+	.ask-intro {
+		display: grid;
+		grid-template-columns: 104px minmax(0, 1fr);
+		gap: 18px;
+		align-items: center;
+		margin-bottom: 24px;
+	}
+
+	.ask-character {
+		display: grid;
+		height: 112px;
+		place-items: end center;
+		border: 1px solid rgba(20, 127, 240, 0.12);
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(238, 246, 255, 0.72)),
+			radial-gradient(ellipse at 50% 100%, rgba(103, 119, 143, 0.18), transparent 58%);
+	}
+
+	.ask-character img {
+		display: block;
+		width: 86px;
+		height: 106px;
+		object-fit: contain;
+		object-position: center bottom;
+		transform: translateY(5px);
+		filter: drop-shadow(0 10px 12px rgba(8, 35, 55, 0.12));
+	}
+
+	.ask-kicker,
+	.answer-label {
+		margin: 0 0 10px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.answer-label {
+		color: #ff7a18;
+	}
+
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin-bottom: 10px;
+		color: #071a35;
+		font-size: clamp(32px, 5vw, 54px);
+		line-height: 1;
+	}
+
+	h3 {
+		margin-bottom: 12px;
+		color: #071a35;
+		font-size: 28px;
+		line-height: 1.12;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 17px;
+		line-height: 1.6;
+	}
+
+	.ask-intro p:last-child,
+	.answer-card > p {
+		margin-bottom: 0;
+	}
+
+	.ask-layout {
+		display: grid;
+		grid-template-columns: minmax(240px, 0.75fr) minmax(0, 1.25fr);
+		gap: 18px;
+	}
+
+	.question-list {
+		display: grid;
+		gap: 8px;
+		align-content: start;
+	}
+
+	.question-list button {
+		width: 100%;
+		padding: 13px 14px;
+		border: 1px solid rgba(103, 119, 143, 0.16);
+		background: rgba(255, 255, 255, 0.76);
+		color: #071a35;
+		font: inherit;
+		font-size: 15px;
+		font-weight: 800;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.question-list button:hover,
+	.question-list button:focus-visible,
+	.question-list button.is-active {
+		border-color: rgba(20, 127, 240, 0.28);
+		background: #071a35;
+		color: #ffffff;
+		outline: none;
+	}
+
+	.answer-card {
+		padding: 26px;
+		border: 1px solid rgba(103, 119, 143, 0.16);
+		background: rgba(255, 255, 255, 0.86);
+	}
+
+	.quinn-followup {
+		display: grid;
+		grid-template-columns: 74px minmax(0, 1fr);
+		gap: 14px;
+		align-items: center;
+		margin-top: 22px;
+		padding: 16px;
+		background: #f5f9ff;
+	}
+
+	.quinn-followup img {
+		display: block;
+		width: 70px;
+		height: 82px;
+		object-fit: contain;
+	}
+
+	.quinn-followup p:last-child {
+		margin-bottom: 0;
+		font-size: 15px;
+	}
+
+	.answer-card a {
+		display: inline-flex;
+		margin-top: 22px;
+		padding: 12px 14px;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.answer-card a:hover,
+	.answer-card a:focus-visible {
+		background: #ff7a18;
+	}
+
+	@media (max-width: 780px) {
+		.ask-panel {
+			padding: 22px;
+		}
+
+		.ask-intro,
+		.ask-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.ask-character {
+			width: 112px;
+		}
+	}
+</style>

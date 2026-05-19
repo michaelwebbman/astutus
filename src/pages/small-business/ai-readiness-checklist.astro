@@ -1,0 +1,410 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const checklistSections = [
+	{
+		title: 'Is this a good AI task?',
+		items: [
+			'The task is repeatable or happens often enough to matter.',
+			'The output can be reviewed before anyone relies on it.',
+			'The work is more about drafting, sorting, summarizing, comparing, or organizing than final judgment.',
+			'A wrong answer would be inconvenient, not damaging.',
+		],
+	},
+	{
+		title: 'What data should I protect?',
+		items: [
+			'Customer names, emails, phone numbers, addresses, and order details are removed unless truly needed.',
+			'Financial, legal, health, tax, or employee details are treated as sensitive.',
+			'Private business strategy, vendor pricing, and internal problems are not pasted casually.',
+			'You know the AI tool’s data settings before using real information.',
+		],
+	},
+	{
+		title: 'Where does human review belong?',
+		items: [
+			'A person reviews anything sent to a customer.',
+			'A person checks facts, numbers, prices, dates, and policies.',
+			'A person approves anything that affects money, trust, safety, or reputation.',
+			'The AI is used as a helper, not the final decision-maker.',
+		],
+	},
+	{
+		title: 'Is this tool worth testing?',
+		items: [
+			'The tool solves a real workflow problem, not just a curiosity.',
+			'The price makes sense for the time it might save.',
+			'The privacy policy and data controls are understandable enough to evaluate.',
+			'The team can explain when to use it and when not to use it.',
+		],
+	},
+];
+
+const firstWorkflows = [
+	{
+		title: 'Customer reply draft',
+		copy: 'Use AI to draft a warm reply from cleaned-up notes. Review tone, facts, promises, and any private details before sending.',
+	},
+	{
+		title: 'Meeting notes to next steps',
+		copy: 'Paste non-sensitive notes and ask for decisions, owners, deadlines, blockers, and follow-up questions.',
+	},
+	{
+		title: 'Weekly content ideas',
+		copy: 'Ask AI for first-draft post, FAQ, email, or article ideas based on your real services and customer questions.',
+	},
+];
+
+const avoidAutomating = [
+	'Final customer complaints without human review',
+	'Legal, tax, medical, financial, or HR advice',
+	'Pricing decisions that need context and accountability',
+	'Anything involving private customer or employee data without clear safeguards',
+	'Brand voice decisions where trust and taste matter',
+];
+---
+
+<Layout
+	title="AI Readiness Checklist for Small Business | astutus.ai"
+	description="A practical AI readiness checklist for small businesses deciding what to automate, what to protect, and where human review belongs."
+>
+	<main class="checklist-shell">
+		<nav class="topbar" aria-label="Primary">
+			<a class="brand" href="/" aria-label="astutus.ai home">
+				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
+			</a>
+			<div class="nav-actions">
+				<a href="/">Home</a>
+				<a href="/learn/">Training</a>
+				<a href="/news/">News</a>
+				<a href="/articles/">Articles</a>
+				<a href="/small-business/">Business</a>
+				<a href="/#framework">ASTUTE</a>
+			</div>
+		</nav>
+
+		<header class="checklist-hero">
+			<div>
+				<p class="eyebrow">Small business checklist</p>
+				<h1>AI readiness checklist for small business.</h1>
+				<p>
+					Use this before you buy another AI tool, paste customer information, or automate a task
+					that still needs human judgment.
+				</p>
+			</div>
+			<aside class="quinn-note">
+				<img src="/quinn-questioning.png" alt="Quinn checking whether a business is ready for AI" />
+				<p class="lesson-kicker">Quinn asks</p>
+				<p>“Where does AI help, and where would it make trust easier to lose?”</p>
+			</aside>
+		</header>
+
+		<section class="section" aria-labelledby="checklist-title">
+			<div class="section-heading">
+				<p class="eyebrow">The checklist</p>
+				<h2 id="checklist-title">Four checks before you bring AI into the workflow.</h2>
+			</div>
+			<div class="checklist-grid">
+				{
+					checklistSections.map((section) => (
+						<article class="check-card">
+							<h3>{section.title}</h3>
+							<ul>
+								{section.items.map((item) => (
+									<li>
+										<span aria-hidden="true"></span>
+										{item}
+									</li>
+								))}
+							</ul>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section workflow-section" aria-labelledby="workflow-title">
+			<div class="section-heading">
+				<p class="eyebrow">Try first</p>
+				<h2 id="workflow-title">Three low-drama workflows to test this week.</h2>
+			</div>
+			<div class="workflow-grid">
+				{
+					firstWorkflows.map((workflow) => (
+						<article>
+							<h3>{workflow.title}</h3>
+							<p>{workflow.copy}</p>
+						</article>
+					))
+				}
+			</div>
+		</section>
+
+		<section class="section avoid-section" aria-labelledby="avoid-title">
+			<div>
+				<p class="eyebrow">Avoid automating first</p>
+				<h2 id="avoid-title">Do not start with the work where trust is fragile.</h2>
+				<p>
+					AI can still support these areas, but they need stronger rules, clearer review, and often
+					more expertise than a first experiment should require.
+				</p>
+			</div>
+			<ul>
+				{avoidAutomating.map((item) => <li>{item}</li>)}
+			</ul>
+		</section>
+
+		<NewsletterSignup
+			context="small-business-checklist"
+			kicker="Downloadable version"
+			title="Get the printable checklist when it launches."
+			copy="Join the weekly Astutus briefing and get notified when the small business AI readiness checklist is available as a downloadable resource."
+		/>
+	</main>
+</Layout>
+
+<style>
+	.checklist-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 12px;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 10px;
+		border: 1px solid rgba(103, 119, 143, 0.18);
+		border-radius: 8px;
+		background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.12);
+		isolation: isolate;
+	}
+
+	.topbar::before {
+		content: "";
+		position: absolute;
+		inset: -18px -100vw -20px;
+		z-index: -1;
+		background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+		pointer-events: none;
+	}
+
+	.brand {
+		width: min(500px, 44vw);
+		padding: 6px 8px;
+	}
+
+	.brand-lockup {
+		display: block;
+		width: 100%;
+		height: 82px;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	.nav-actions {
+		display: flex;
+		gap: 8px;
+		padding: 4px;
+		border: 1px solid rgba(103, 119, 143, 0.14);
+		border-radius: 8px;
+		background: #f8fbff;
+	}
+
+	.nav-actions a {
+		padding: 9px 12px;
+		color: #3f4d63;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+	.nav-actions a:hover,
+	.nav-actions a:focus-visible {
+		color: #ff7a18;
+	}
+
+	.checklist-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+		gap: 42px;
+		align-items: end;
+		padding: 86px 0 54px;
+	}
+
+	.eyebrow,
+	.lesson-kicker {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 8vw, 88px);
+		line-height: 0.95;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 0.98;
+	}
+
+	h3 {
+		margin-bottom: 16px;
+		color: #071a35;
+		font-size: 25px;
+		line-height: 1.08;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+
+	.quinn-note,
+	.check-card,
+	.workflow-grid article,
+	.avoid-section {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.quinn-note {
+		padding: 24px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.8)),
+			radial-gradient(circle at 0 0, rgba(20, 127, 240, 0.13), transparent 12rem);
+	}
+
+	.quinn-note img {
+		display: block;
+		width: 112px;
+		height: 120px;
+		margin-bottom: 18px;
+		object-fit: contain;
+		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
+	}
+
+	.section {
+		margin-top: 52px;
+	}
+
+	.section-heading {
+		max-width: 860px;
+		margin-bottom: 24px;
+	}
+
+	.checklist-grid,
+	.workflow-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 14px;
+	}
+
+	.check-card,
+	.workflow-grid article {
+		padding: 24px;
+	}
+
+	.check-card ul,
+	.avoid-section ul {
+		display: grid;
+		gap: 10px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.check-card li {
+		display: grid;
+		grid-template-columns: 20px minmax(0, 1fr);
+		gap: 10px;
+		color: #4e5d73;
+		line-height: 1.5;
+	}
+
+	.check-card li span {
+		width: 18px;
+		height: 18px;
+		margin-top: 3px;
+		border: 2px solid rgba(20, 127, 240, 0.48);
+		background: #ffffff;
+	}
+
+	.avoid-section {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(300px, 1fr);
+		gap: 28px;
+		align-items: start;
+		padding: 30px;
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 241, 0.82)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.12), transparent 14rem);
+	}
+
+	.avoid-section li {
+		padding: 10px 12px;
+		background: rgba(255, 255, 255, 0.78);
+		color: #3f4d63;
+		font-weight: 750;
+	}
+
+	.quinn-note p:last-child,
+	.workflow-grid p,
+	.avoid-section p {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 900px) {
+		.checklist-hero,
+		.checklist-grid,
+		.workflow-grid,
+		.avoid-section {
+			grid-template-columns: 1fr;
+		}
+
+		.topbar,
+		.nav-actions {
+			align-items: flex-start;
+		}
+
+		.topbar {
+			flex-direction: column;
+		}
+
+		.brand,
+		.nav-actions {
+			width: 100%;
+		}
+
+		.nav-actions {
+			overflow-x: auto;
+		}
+	}
+</style>

@@ -1,0 +1,497 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const levels = [
+	{
+		label: 'Everyday user',
+		copy: 'You use AI tools, read headlines, or hear coworkers talk about AI. You need enough vocabulary to know what is being claimed.',
+	},
+	{
+		label: 'Practical user',
+		copy: 'You use AI at work, compare tools, write prompts, share outputs, or need to explain risks to someone else.',
+	},
+	{
+		label: 'Power user',
+		copy: 'You think about workflows, automation, data, integrations, and how AI systems should be checked over time.',
+	},
+];
+
+const terms = [
+	{
+		level: 'Everyday user',
+		items: [
+			{
+				term: 'AI',
+				means: 'Artificial intelligence: software that can produce, judge, or transform outputs that normally require human thinking.',
+				matters: 'People use “AI” for many things. Always ask what the tool actually does.',
+				misread: 'AI does not mean the system understands the world like a person.',
+				question: 'What is this AI being asked to do?',
+			},
+			{
+				term: 'LLM',
+				means: 'Large language model: the kind of model behind ChatGPT-style tools that can read and generate text.',
+				matters: 'LLMs are good at language patterns, drafts, summaries, and reasoning-like work, but they can still be wrong.',
+				misread: 'An LLM is not a database of guaranteed facts.',
+				question: 'Is this answer language help, factual help, or both?',
+			},
+			{
+				term: 'GPT',
+				means: 'Generative pre-trained transformer: a type of model used for chat, writing, coding, and analysis.',
+				matters: 'People often say GPT when they mean a ChatGPT-style model, even if the tool uses another model family.',
+				misread: 'GPT is not a magic quality label. Different models perform differently.',
+				question: 'Which model is being used, and does it matter for this task?',
+			},
+			{
+				term: 'GenAI',
+				means: 'Generative AI: AI that creates new text, images, audio, video, code, or other outputs.',
+				matters: 'This is the category behind most consumer AI tools people are trying now.',
+				misread: 'Generated does not mean original, accurate, ethical, or ready to use.',
+				question: 'What did the AI create, and what still needs review?',
+			},
+			{
+				term: 'Prompt',
+				means: 'The instruction, question, context, or example you give the AI.',
+				matters: 'Better prompts usually produce clearer outputs, but prompts cannot fix every limitation.',
+				misread: 'Prompting is not mind control. The model can still misunderstand or invent.',
+				question: 'Did I give enough context without sharing too much?',
+			},
+			{
+				term: 'Hallucination',
+				means: 'When AI gives an answer that sounds confident but is wrong, invented, or unsupported.',
+				matters: 'This is one of the biggest reasons to verify factual or high-stakes outputs.',
+				misread: 'Hallucinations are not always obvious. Good writing can hide bad facts.',
+				question: 'What claim here would I need to check?',
+			},
+		],
+	},
+	{
+		level: 'Practical user',
+		items: [
+			{
+				term: 'RAG',
+				means: 'Retrieval augmented generation: AI that retrieves relevant source material, then uses it to answer.',
+				matters: 'RAG can make answers more grounded when the sources are good and retrieval works well.',
+				misread: 'RAG does not automatically make an answer correct. It can retrieve the wrong thing or summarize badly.',
+				question: 'What sources did the AI use, and are they the right ones?',
+			},
+			{
+				term: 'API',
+				means: 'Application programming interface: a way for software systems to talk to each other.',
+				matters: 'APIs let AI show up inside apps, workflows, websites, and business tools.',
+				misread: 'An API is not the AI itself. It is the connection point.',
+				question: 'What data is being sent through this connection?',
+			},
+			{
+				term: 'Token',
+				means: 'A chunk of text the model reads or writes. Tokens affect cost, speed, and how much content fits.',
+				matters: 'Long prompts, files, and answers use more tokens.',
+				misread: 'A token is not exactly a word. It is more like a piece of a word or phrase.',
+				question: 'Am I giving the model the right amount of context?',
+			},
+			{
+				term: 'Context window',
+				means: 'The amount of information a model can consider at once.',
+				matters: 'A bigger context window can handle longer documents, but it still may miss important details.',
+				misread: 'More context does not guarantee better judgment.',
+				question: 'What should the AI pay attention to first?',
+			},
+			{
+				term: 'Agent',
+				means: 'An AI system that can take steps toward a goal, often using tools or following a workflow.',
+				matters: 'Agents can be useful for multi-step work, but they need guardrails and review.',
+				misread: 'Agent does not always mean autonomous, reliable, or safe.',
+				question: 'What actions can this agent take, and who approves them?',
+			},
+			{
+				term: 'Workflow automation',
+				means: 'Using AI with rules, tools, or triggers to help complete repeatable work.',
+				matters: 'Automation can save time when the task is stable and review points are clear.',
+				misread: 'Automating a messy process can make the mess move faster.',
+				question: 'Is this task repeatable enough to automate?',
+			},
+		],
+	},
+	{
+		level: 'Power user',
+		items: [
+			{
+				term: 'MCP',
+				means: 'Model Context Protocol: a way to connect AI assistants to tools, data, and services through a shared pattern.',
+				matters: 'MCP-like connections can make AI more useful because the assistant can reach the right context or tool.',
+				misread: 'Connection does not equal permission. Access still needs boundaries.',
+				question: 'What can the assistant access or change?',
+			},
+			{
+				term: 'Fine-tuning',
+				means: 'Further training a model on examples so it behaves better for a specific style, task, or domain.',
+				matters: 'Fine-tuning can help with consistency, but it is not always the right first move.',
+				misread: 'Fine-tuning does not automatically add fresh facts or fix bad workflow design.',
+				question: 'Do we need better behavior, better data, or better instructions?',
+			},
+			{
+				term: 'Embedding',
+				means: 'A numeric representation of meaning, often used for search, matching, clustering, or recommendations.',
+				matters: 'Embeddings help AI systems find related content even when the words are not identical.',
+				misread: 'Embeddings capture similarity, not truth.',
+				question: 'Are we finding related information or verified information?',
+			},
+			{
+				term: 'Eval',
+				means: 'An evaluation: a test that checks whether an AI system performs well enough for a task.',
+				matters: 'Evals turn “seems good” into something you can measure and improve.',
+				misread: 'One eval does not prove a system is safe in every situation.',
+				question: 'What failure would matter most here?',
+			},
+			{
+				term: 'Model drift',
+				means: 'When performance changes over time because users, data, tools, or conditions change.',
+				matters: 'AI systems need monitoring, especially when used in real workflows.',
+				misread: 'A system that worked last month may not work the same way forever.',
+				question: 'How will we know if quality changes?',
+			},
+		],
+	},
+];
+---
+
+<Layout
+	title="AI Acronyms You Actually Need to Know | astutus.ai"
+	description="A pointed plain-English guide to AI acronyms and terms for everyday, practical, and power users."
+>
+	<main class="article-shell">
+		<nav class="topbar" aria-label="Primary">
+			<a class="brand" href="/" aria-label="astutus.ai home">
+				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
+			</a>
+			<div class="nav-actions">
+				<a href="/">Home</a>
+				<a href="/learn/">Training</a>
+				<a href="/news/">News</a>
+				<a href="/articles/">Articles</a>
+				<a href="/small-business/">Business</a>
+				<a href="/#framework">ASTUTE</a>
+			</div>
+		</nav>
+
+		<article class="article">
+			<header class="article-hero">
+				<div>
+					<p class="eyebrow">Plain-English explainer</p>
+					<h1>AI acronyms you actually need to know.</h1>
+					<p>
+						You do not need every technical word to use AI well. You need the words that help you
+						understand claims, ask better questions, and avoid nodding along when something is unclear.
+					</p>
+				</div>
+				<aside class="quinn-note">
+					<img src="/quinn-questioning.png" alt="Quinn asking what an AI acronym means" />
+					<p class="lesson-kicker">Quinn asks</p>
+					<p>“What does this term change about what I should trust, check, or do next?”</p>
+				</aside>
+			</header>
+
+			<section class="level-section" aria-labelledby="levels-title">
+				<div>
+					<p class="eyebrow">Reader levels</p>
+					<h2 id="levels-title">Learn the terms in the order you need them.</h2>
+				</div>
+				<div class="level-grid">
+					{
+						levels.map((level) => (
+							<article>
+								<h3>{level.label}</h3>
+								<p>{level.copy}</p>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			{
+				terms.map((group) => (
+					<section class="term-section" aria-labelledby={`${group.level.toLowerCase().replaceAll(' ', '-')}-title`}>
+						<div class="section-heading">
+							<p class="eyebrow">{group.level}</p>
+							<h2 id={`${group.level.toLowerCase().replaceAll(' ', '-')}-title`}>{group.level} terms</h2>
+						</div>
+						<div class="term-grid">
+							{group.items.map((item) => (
+								<article class="term-card">
+									<h3>{item.term}</h3>
+									<dl>
+										<div>
+											<dt>Means</dt>
+											<dd>{item.means}</dd>
+										</div>
+										<div>
+											<dt>Why it matters</dt>
+											<dd>{item.matters}</dd>
+										</div>
+										<div>
+											<dt>Common misread</dt>
+											<dd>{item.misread}</dd>
+										</div>
+										<div class="quinn-question">
+											<dt>Quinn asks</dt>
+											<dd>{item.question}</dd>
+										</div>
+									</dl>
+								</article>
+							))}
+						</div>
+					</section>
+				))
+			}
+		</article>
+	</main>
+</Layout>
+
+<style>
+	.article-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.topbar {
+		position: sticky;
+		top: 12px;
+		z-index: 10;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 18px;
+		padding: 10px;
+		border: 1px solid rgba(103, 119, 143, 0.18);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.07);
+		backdrop-filter: blur(16px);
+	}
+
+	.brand {
+		width: min(500px, 48vw);
+		padding: 6px 8px;
+	}
+
+	.brand-lockup {
+		display: block;
+		width: 100%;
+		height: 82px;
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	.nav-actions {
+		display: flex;
+		gap: 8px;
+		padding: 4px;
+		border: 1px solid rgba(103, 119, 143, 0.14);
+		border-radius: 8px;
+		background: rgba(248, 251, 255, 0.78);
+	}
+
+	.nav-actions a {
+		padding: 9px 12px;
+		color: #3f4d63;
+		text-decoration: none;
+		font-size: 14px;
+	}
+
+	.nav-actions a:hover,
+	.nav-actions a:focus-visible {
+		color: #ff7a18;
+	}
+
+	.article {
+		padding-top: 72px;
+	}
+
+	.article-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+		gap: 42px;
+		align-items: end;
+		margin-bottom: 46px;
+	}
+
+	.eyebrow,
+	.lesson-kicker {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p,
+	dl,
+	dd {
+		margin-top: 0;
+	}
+
+	h1 {
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 8vw, 88px);
+		line-height: 0.95;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 0.98;
+	}
+
+	h3 {
+		margin-bottom: 12px;
+		color: #071a35;
+		font-size: 26px;
+		line-height: 1.08;
+	}
+
+	p,
+	dd {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.65;
+	}
+
+	.quinn-note,
+	.level-section,
+	.level-section article,
+	.term-card {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.86);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.quinn-note {
+		padding: 24px;
+		background:
+			linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(248, 251, 255, 0.8)),
+			radial-gradient(circle at 0 0, rgba(20, 127, 240, 0.13), transparent 12rem);
+	}
+
+	.quinn-note img {
+		display: block;
+		width: 112px;
+		height: 120px;
+		margin-bottom: 18px;
+		object-fit: contain;
+		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
+	}
+
+	.level-section {
+		display: grid;
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+		gap: 28px;
+		align-items: start;
+		margin-bottom: 52px;
+		padding: 30px;
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(238, 246, 255, 0.82)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.13), transparent 14rem);
+	}
+
+	.level-grid {
+		display: grid;
+		gap: 12px;
+	}
+
+	.level-grid article {
+		padding: 18px;
+		background: rgba(255, 255, 255, 0.78);
+		box-shadow: none;
+	}
+
+	.term-section {
+		margin-top: 52px;
+	}
+
+	.section-heading {
+		max-width: 820px;
+		margin-bottom: 22px;
+	}
+
+	.term-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 14px;
+	}
+
+	.term-card {
+		padding: 24px;
+	}
+
+	.term-card dl {
+		display: grid;
+		gap: 14px;
+		margin-bottom: 0;
+	}
+
+	.term-card dt {
+		margin-bottom: 4px;
+		color: #147ff0;
+		font-size: 12px;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.term-card dd {
+		margin-left: 0;
+		margin-bottom: 0;
+		font-size: 16px;
+		line-height: 1.55;
+	}
+
+	.quinn-question {
+		padding: 14px;
+		background: #fff8f1;
+	}
+
+	.quinn-question dt {
+		color: #ff7a18;
+	}
+
+	.quinn-note p:last-child,
+	.level-grid p {
+		margin-bottom: 0;
+	}
+
+	@media (max-width: 900px) {
+		.article-hero,
+		.level-section,
+		.term-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.topbar,
+		.nav-actions {
+			align-items: flex-start;
+		}
+
+		.topbar {
+			flex-direction: column;
+		}
+
+		.brand,
+		.nav-actions {
+			width: 100%;
+		}
+
+		.nav-actions {
+			overflow-x: auto;
+		}
+	}
+</style>

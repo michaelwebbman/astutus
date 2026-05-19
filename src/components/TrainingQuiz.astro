@@ -1,0 +1,402 @@
+---
+interface QuizOption {
+	text: string;
+	correct: boolean;
+	feedback: string;
+}
+
+interface QuizItem {
+	question: string;
+	options: QuizOption[];
+}
+
+interface Props {
+	id: string;
+	title: string;
+	quiz: QuizItem[];
+	passTitle: string;
+	passCopy: string;
+	backHref?: string;
+	backLabel?: string;
+}
+
+const {
+	id,
+	title,
+	quiz,
+	passTitle,
+	passCopy,
+	backHref = '/learn/',
+	backLabel = 'Back to training',
+} = Astro.props;
+
+const passId = `${id}-passes`;
+---
+
+<section class="lesson-block quiz-block" aria-labelledby={`${id}-title`}>
+	<p class="stage-label">Quick check</p>
+	<h2 id={`${id}-title`}>{title}</h2>
+	<form class="quiz-form" data-training-quiz data-pass-target={passId} novalidate>
+		<div class="quiz-list">
+			{
+				quiz.map((item, index) => (
+					<fieldset class="quiz-item" data-answered="false">
+						<legend>
+							<span>{index + 1}</span>
+							{item.question}
+						</legend>
+						<div class="answer-list">
+							{item.options.map((option, optionIndex) => (
+								<label class:list={['quiz-choice', option.correct ? 'is-correct' : 'is-wrong']}>
+									<input
+										type="radio"
+										name={`${id}-${index}`}
+										value={`${index}-${optionIndex}`}
+									/>
+									<span>{option.text}</span>
+									<em>{option.feedback}</em>
+								</label>
+							))}
+						</div>
+					</fieldset>
+				))
+			}
+		</div>
+		<button class="quiz-submit" type="submit">Submit answers</button>
+		<p class="quiz-result" aria-live="polite"></p>
+	</form>
+</section>
+
+<section class="graduate-block" id={passId} aria-labelledby={`${id}-graduate-title`} hidden>
+	<div class="character-layout">
+		<img
+			class="quinn-illustration quinn-passing"
+			src="/quinn-passing.png"
+			alt="Quinn wearing a graduation cap after passing the quiz"
+			width="520"
+			height="749"
+		/>
+		<div>
+			<p class="stage-label">Quinn passes</p>
+			<h2 id={`${id}-graduate-title`}>{passTitle}</h2>
+			<p>{passCopy}</p>
+			<a href={backHref}>{backLabel}</a>
+		</div>
+	</div>
+</section>
+
+<script is:inline>
+	document.querySelectorAll('[data-training-quiz]').forEach((quizForm) => {
+		if (quizForm.dataset.ready === 'true') {
+			return;
+		}
+
+		quizForm.dataset.ready = 'true';
+		const passPanel = document.getElementById(quizForm.dataset.passTarget);
+
+		quizForm.addEventListener('click', (event) => {
+			const choice = event.target instanceof Element ? event.target.closest('.quiz-choice') : null;
+			if (!choice || !quizForm.contains(choice)) {
+				return;
+			}
+
+			const input = choice.querySelector('input');
+			if (input) {
+				input.checked = true;
+			}
+		});
+
+		quizForm.addEventListener('submit', (event) => {
+			event.preventDefault();
+
+			const items = [...quizForm.querySelectorAll('.quiz-item')];
+			const result = quizForm.querySelector('.quiz-result');
+			let score = 0;
+			let answered = 0;
+
+			items.forEach((item) => {
+				const selected = item.querySelector('input:checked');
+				item.dataset.answered = selected ? 'true' : 'false';
+				item.dataset.correct = 'false';
+
+				if (!selected) {
+					return;
+				}
+
+				answered += 1;
+
+				if (selected.closest('.quiz-choice')?.classList.contains('is-correct')) {
+					score += 1;
+					item.dataset.correct = 'true';
+				}
+			});
+
+			if (answered < items.length) {
+				result.textContent = 'Choose an answer for each question, then submit again.';
+				if (passPanel) {
+					passPanel.hidden = true;
+				}
+				return;
+			}
+
+			if (score === items.length) {
+				result.textContent = 'Perfect. Quinn passes this quick check.';
+				if (passPanel) {
+					passPanel.hidden = false;
+					passPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+				}
+				return;
+			}
+
+			result.textContent = `${score} of ${items.length} correct. Quinn is close. Adjust the highlighted answers and try again.`;
+			if (passPanel) {
+				passPanel.hidden = true;
+			}
+		});
+	});
+</script>
+
+<style>
+	.lesson-block,
+	.graduate-block {
+		margin-top: 18px;
+		padding: 34px;
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.82);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.08);
+	}
+
+	.stage-label {
+		margin: 0 0 14px;
+		color: #ff7a18;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	h2,
+	p {
+		margin-top: 0;
+	}
+
+	h2 {
+		margin-bottom: 16px;
+		color: #071a35;
+		font-size: clamp(30px, 5vw, 48px);
+		line-height: 1;
+	}
+
+	p {
+		color: #4e5d73;
+		font-size: 18px;
+		line-height: 1.7;
+	}
+
+	.quiz-list,
+	.quiz-form,
+	.answer-list {
+		display: grid;
+	}
+
+	.quiz-list {
+		gap: 10px;
+	}
+
+	.quiz-form {
+		gap: 18px;
+	}
+
+	.answer-list {
+		gap: 8px;
+	}
+
+	.quiz-item {
+		margin: 0;
+		padding: 16px;
+		border: 0;
+		background: #f8fbff;
+	}
+
+	.quiz-item legend {
+		display: flex;
+		gap: 12px;
+		align-items: baseline;
+		width: 100%;
+		margin-bottom: 14px;
+		color: #071a35;
+		font-weight: 800;
+	}
+
+	.quiz-item legend span {
+		display: grid;
+		flex: 0 0 28px;
+		width: 28px;
+		height: 28px;
+		place-items: center;
+		background: #071a35;
+		color: #ffffff;
+		font-size: 13px;
+	}
+
+	.quiz-choice {
+		display: grid;
+		grid-template-columns: 18px minmax(0, 1fr);
+		gap: 0;
+		column-gap: 12px;
+		align-items: start;
+		width: 100%;
+		padding: 13px 14px;
+		border: 1px solid rgba(103, 119, 143, 0.16);
+		background: #ffffff;
+		color: #071a35;
+		text-align: left;
+		font: inherit;
+		font-size: 15px;
+		line-height: 1.45;
+		cursor: pointer;
+	}
+
+	.quiz-choice:hover,
+	.quiz-choice:focus-within {
+		border-color: rgba(20, 127, 240, 0.36);
+		box-shadow: 0 0 0 3px rgba(20, 127, 240, 0.12);
+	}
+
+	.quiz-choice input {
+		appearance: none;
+		width: 18px;
+		height: 18px;
+		margin: 2px 0 0;
+		border: 2px solid rgba(103, 119, 143, 0.52);
+		border-radius: 50%;
+		background: #ffffff;
+	}
+
+	.quiz-choice span {
+		display: block;
+	}
+
+	.quiz-choice em {
+		display: none;
+		grid-column: 2;
+		margin-top: 10px;
+		font-style: normal;
+		font-weight: 750;
+	}
+
+	.quiz-choice input:checked {
+		border-color: #147ff0;
+		box-shadow: inset 0 0 0 4px #ffffff;
+		background: #147ff0;
+	}
+
+	.quiz-choice:has(input:checked) em {
+		display: block;
+	}
+
+	.quiz-item[data-answered='true'][data-correct='true'] {
+		box-shadow: inset 4px 0 0 rgba(20, 127, 91, 0.72);
+	}
+
+	.quiz-item[data-answered='true'][data-correct='false'] {
+		box-shadow: inset 4px 0 0 rgba(255, 122, 24, 0.72);
+	}
+
+	.quiz-choice.is-correct:has(input:checked) {
+		border-color: rgba(20, 127, 91, 0.42);
+		background: #eefaf4;
+		color: #0f5d3b;
+	}
+
+	.quiz-choice.is-wrong:has(input:checked) {
+		border-color: rgba(255, 122, 24, 0.48);
+		background: #fff3ea;
+		color: #8a3d0b;
+	}
+
+	.quiz-submit {
+		justify-self: start;
+		padding: 12px 16px;
+		border: 0;
+		background: #071a35;
+		color: #ffffff;
+		font: inherit;
+		font-weight: 850;
+		cursor: pointer;
+	}
+
+	.quiz-submit:hover,
+	.quiz-submit:focus-visible {
+		background: #ff7a18;
+	}
+
+	.quiz-result {
+		margin: 0;
+		color: #071a35;
+		font-weight: 850;
+	}
+
+	.graduate-block {
+		background: linear-gradient(135deg, #071a35 0%, #263f63 56%, #ff7a18 100%);
+	}
+
+	.graduate-block[hidden] {
+		display: none;
+	}
+
+	.graduate-block h2,
+	.graduate-block p,
+	.graduate-block .stage-label {
+		color: #ffffff;
+	}
+
+	.graduate-block a {
+		display: inline-flex;
+		margin-top: 12px;
+		padding: 11px 13px;
+		background: #ffffff;
+		color: #071a35;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.character-layout {
+		display: grid;
+		grid-template-columns: 150px minmax(0, 1fr);
+		gap: 28px;
+		align-items: center;
+	}
+
+	.quinn-illustration {
+		display: block;
+		justify-self: center;
+		width: min(150px, 100%);
+		height: 168px;
+		object-fit: contain;
+		filter: drop-shadow(0 18px 22px rgba(8, 35, 55, 0.16));
+	}
+
+	.quinn-passing {
+		width: min(150px, 100%);
+		height: 176px;
+		filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.22));
+	}
+
+	@media (max-width: 820px) {
+		.lesson-block,
+		.graduate-block {
+			padding: 26px;
+		}
+
+		.character-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.quinn-illustration {
+			justify-self: start;
+			width: min(118px, 44vw);
+			height: 132px;
+		}
+	}
+</style>
