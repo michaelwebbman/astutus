@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 
 const featuredLesson = {
 	kicker: 'Lesson 1',
@@ -117,20 +118,7 @@ const newsSignals = [
 	description="Short AI training paths with Quinn, Professor Tutus, and quick checks for better AI judgment."
 >
 	<main class="learn-shell">
-		<nav class="topbar" aria-label="Primary">
-			<a class="brand" href="/" aria-label="astutus.ai home">
-				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
-			</a>
-			<div class="nav-actions">
-				<a href="/">Home</a>
-				<a href="/start-here/">Start Here</a>
-				<a href="/learn/">Training</a>
-				<a href="/news/">News</a>
-				<a href="/articles/">Articles</a>
-				<a href="/small-business/">Business</a>
-				<a href="/#framework">ASTUTE</a>
-			</div>
-		</nav>
+		<SiteHeader />
 
 		<section class="training-hero">
 			<div class="hero-copy">

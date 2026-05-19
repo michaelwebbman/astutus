@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import AskProfessorTutus from '../components/AskProfessorTutus.astro';
 
@@ -62,19 +63,7 @@ const steps = [
 	description="A friendly beginner path through astutus.ai lessons, articles, and AI readiness checks."
 >
 	<main class="start-shell">
-		<nav class="topbar" aria-label="Primary">
-			<a class="brand" href="/" aria-label="astutus.ai home">
-				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
-			</a>
-			<div class="nav-links">
-				<a class="nav-link" href="/">Home</a>
-				<a class="nav-link is-active" href="/start-here/">Start Here</a>
-				<a class="nav-link" href="/learn/">Training</a>
-				<a class="nav-link" href="/articles/">Articles</a>
-				<a class="nav-link" href="/news/">News</a>
-				<a class="nav-link" href="/small-business/">Business</a>
-			</div>
-		</nav>
+		<SiteHeader />
 
 		<header class="start-hero">
 			<div>

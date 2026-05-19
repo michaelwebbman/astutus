@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
 import TrainingQuiz from '../../components/TrainingQuiz.astro';
 
 const astuteChecks = [
@@ -110,19 +111,7 @@ const quiz = [
 	description="A short Quinn and Professor Tutus lesson on safer AI prompts, private information, and the privacy pause."
 >
 	<main class="lesson-shell">
-		<nav class="topbar" aria-label="Primary">
-			<a class="brand" href="/" aria-label="astutus.ai home">
-				<img class="brand-lockup" src="/astutus-professor-tutus-lockup.png" alt="astutus.ai - Smarter AI, less hype" />
-			</a>
-			<div class="nav-actions">
-				<a href="/">Home</a>
-				<a href="/learn/">Training</a>
-				<a href="/news/">News</a>
-				<a href="/articles/">Articles</a>
-				<a href="/small-business/">Business</a>
-				<a href="/#framework">ASTUTE</a>
-			</div>
-		</nav>
+		<SiteHeader />
 
 		<article class="lesson">
 			<header class="lesson-header">
