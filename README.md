@@ -24,6 +24,11 @@ Then open <http://127.0.0.1:4321/>.
 | `npm run preview` | Preview the production build locally |
 | `npm run preview:local` | Preview the production build at `127.0.0.1:4321` |
 
+## Weekly Picks
+
+Quinn's pick and Professor Tutus' pick are managed in `src/data/weeklyPicks.ts`.
+Update that file to change the homepage picks without editing the page layout.
+
 ## Cloudflare Pages
 
 This site is static and ready for Cloudflare Pages.

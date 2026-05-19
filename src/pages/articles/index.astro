@@ -54,6 +54,14 @@ const articleTypes = [
 		copy: 'Practical guides for choosing tools, reading claims, and knowing when to slow down.',
 	},
 ];
+
+const tickerItems = [
+	'AI acronym watch: LLM, RAG, agent, context window, hallucination',
+	'Prompting basics: clearer requests usually beat longer requests',
+	'Quinn asks: what does this AI term actually help me decide?',
+	'Professor Tutus says: define the word before trusting the claim',
+	'Coming next: AI agents, RAG, privacy settings, and practical tool checks',
+];
 ---
 
 <Layout
@@ -90,6 +98,19 @@ const articleTypes = [
 				<p>“If a term makes the room feel smarter but the decision less clear, we should define it.”</p>
 			</aside>
 		</header>
+
+		<section class="ticker-shell" aria-label="AI article ticker">
+			<div class="ticker-label">Article watch</div>
+			<div class="ticker-window">
+				<div class="ticker-track">
+					{
+						[...tickerItems, ...tickerItems].map((item) => (
+							<span>{item}</span>
+						))
+					}
+				</div>
+			</div>
+		</section>
 
 		<section class="section" aria-labelledby="featured-title">
 			<div class="section-heading">
@@ -276,6 +297,79 @@ const articleTypes = [
 		filter: drop-shadow(0 14px 18px rgba(8, 35, 55, 0.14));
 	}
 
+	.ticker-shell {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		overflow: hidden;
+		border: 1px solid rgba(20, 127, 240, 0.18);
+		background: linear-gradient(90deg, #071a35, #123b69 48%, #ff7a18);
+		box-shadow: 0 24px 80px rgba(8, 35, 55, 0.12);
+	}
+
+	.ticker-label {
+		position: relative;
+		z-index: 2;
+		align-self: stretch;
+		display: grid;
+		place-items: center;
+		padding: 14px 16px;
+		background: #071a35;
+		color: #ffffff;
+		font-size: 13px;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.ticker-window {
+		overflow: hidden;
+		mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+	}
+
+	.ticker-track {
+		display: flex;
+		width: max-content;
+		animation: ticker-scroll 42s linear infinite;
+	}
+
+	.ticker-shell:hover .ticker-track,
+	.ticker-shell:focus-within .ticker-track {
+		animation-play-state: paused;
+	}
+
+	.ticker-track span {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		padding: 0 26px;
+		color: #ffffff;
+		font-size: 15px;
+		font-weight: 800;
+		line-height: 1;
+		white-space: nowrap;
+	}
+
+	.ticker-track span::before {
+		content: '';
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: #7ed7ff;
+		box-shadow: 0 0 18px rgba(126, 215, 255, 0.72);
+	}
+
+	@keyframes ticker-scroll {
+		from {
+			transform: translateX(0);
+		}
+
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
 	.section {
 		padding: 46px 0;
 	}
@@ -370,6 +464,28 @@ const articleTypes = [
 
 		.nav-actions {
 			overflow-x: auto;
+		}
+
+		.ticker-shell {
+			grid-template-columns: 1fr;
+		}
+
+		.ticker-label {
+			justify-content: start;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ticker-track {
+			width: auto;
+			flex-wrap: wrap;
+			gap: 8px;
+			padding: 10px;
+			animation: none;
+		}
+
+		.ticker-track span {
+			padding: 8px 10px;
 		}
 	}
 </style>
