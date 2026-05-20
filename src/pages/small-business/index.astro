@@ -61,6 +61,7 @@ const audience = [
 				</p>
 				<div class="hero-actions">
 					<a href="/small-business/ai-readiness-checklist/">Read the checklist</a>
+					<a href="/small-business/ai-security-training/">Take security training</a>
 					<a href="#workflows">See workflows</a>
 				</div>
 			</div>
@@ -79,6 +80,26 @@ const audience = [
 			<ul>
 				{audience.map((item) => <li>{item}</li>)}
 			</ul>
+		</section>
+
+		<section class="section training-section" aria-labelledby="training-title">
+			<div>
+				<p class="eyebrow">Business training</p>
+				<h2 id="training-title">AI security basics before your team starts pasting.</h2>
+				<p>
+					A short, professional module on what is safe to paste into AI, what should stay private,
+					and how to protect customer trust while still getting useful help.
+				</p>
+			</div>
+			<a class="training-card" href="/small-business/ai-security-training/">
+				<span>10-minute module</span>
+				<h3>What to paste. What to protect.</h3>
+				<p>
+					Covers PII, customer details, employee information, passwords, private business data,
+					safer prompt templates, and human review rules.
+				</p>
+				<strong>Open security training</strong>
+			</a>
 		</section>
 
 		<section class="section" id="workflows" aria-labelledby="workflows-title">
@@ -297,6 +318,8 @@ const audience = [
 	.business-note,
 	.workflow-card,
 	.audience-section,
+	.training-section,
+	.training-card,
 	.caution-section,
 	.offer-section {
 		border: 1px solid rgba(103, 119, 143, 0.15);
@@ -330,6 +353,7 @@ const audience = [
 	}
 
 	.audience-section,
+	.training-section,
 	.caution-section,
 	.offer-section {
 		display: grid;
@@ -340,6 +364,50 @@ const audience = [
 		background:
 			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(238, 246, 255, 0.82)),
 			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.13), transparent 14rem);
+	}
+
+	.training-section {
+		background:
+			linear-gradient(135deg, rgba(7, 26, 53, 0.98), rgba(16, 41, 77, 0.96)),
+			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.18), transparent 16rem);
+	}
+
+	.training-section h2,
+	.training-section p,
+	.training-section .eyebrow {
+		color: #ffffff;
+	}
+
+	.training-section > div > p:last-child {
+		color: #d9e8ff;
+	}
+
+	.training-card {
+		display: grid;
+		gap: 12px;
+		padding: 26px;
+		background: rgba(255, 255, 255, 0.96);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.training-card span {
+		color: #ff7a18;
+		font-size: 13px;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.training-card strong {
+		color: #071a35;
+		font-size: 15px;
+	}
+
+	.training-card:hover,
+	.training-card:focus-visible {
+		transform: translateY(-2px);
+		box-shadow: 0 28px 82px rgba(8, 35, 55, 0.18);
 	}
 
 	.workflow-grid {
@@ -395,6 +463,7 @@ const audience = [
 
 	.business-note p:last-child,
 	.workflow-card p,
+	.training-card p,
 	.offer-section p,
 	.caution-section p {
 		margin-bottom: 0;
@@ -403,6 +472,7 @@ const audience = [
 	@media (max-width: 900px) {
 		.business-hero,
 		.audience-section,
+		.training-section,
 		.caution-section,
 		.offer-section,
 		.workflow-grid {
