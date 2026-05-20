@@ -119,6 +119,23 @@ const audience = [
 			</a>
 		</section>
 
+		<section class="section salesforce-section" aria-labelledby="salesforce-title">
+			<div>
+				<p class="eyebrow">Salesforce AI</p>
+				<h2 id="salesforce-title">Agentforce, headless agents, and business judgment.</h2>
+				<p>
+					For teams already living in Salesforce, AI gets interesting quickly. Start with the plain-English terms,
+					the data questions, and the human review points before you chase automation.
+				</p>
+			</div>
+			<a class="salesforce-card" href="/articles/salesforce-ai-agentforce/">
+				<span>Salesforce AI explainer</span>
+				<h3>Agentforce without the fog machine.</h3>
+				<p>Understand Agentforce, headless AI, Salesforce data access, and the questions to ask before trusting an agent.</p>
+				<strong>Read the explainer</strong>
+			</a>
+		</section>
+
 		<section class="section" id="workflows" aria-labelledby="workflows-title">
 			<div class="section-heading">
 				<p class="eyebrow">Starter workflows</p>
@@ -339,6 +356,8 @@ const audience = [
 	.score-card,
 	.training-section,
 	.training-card,
+	.salesforce-section,
+	.salesforce-card,
 	.caution-section,
 	.offer-section {
 		border: 1px solid rgba(103, 119, 143, 0.15);
@@ -374,6 +393,7 @@ const audience = [
 	.audience-section,
 	.score-section,
 	.training-section,
+	.salesforce-section,
 	.caution-section,
 	.offer-section {
 		display: grid;
@@ -464,6 +484,40 @@ const audience = [
 		box-shadow: 0 28px 82px rgba(8, 35, 55, 0.18);
 	}
 
+	.salesforce-section {
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(248, 251, 255, 0.86)),
+			radial-gradient(circle at 100% 0%, rgba(20, 127, 240, 0.12), transparent 14rem);
+	}
+
+	.salesforce-card {
+		display: grid;
+		gap: 12px;
+		padding: 26px;
+		background: rgba(255, 255, 255, 0.96);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.salesforce-card span {
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.salesforce-card strong {
+		color: #071a35;
+		font-size: 15px;
+	}
+
+	.salesforce-card:hover,
+	.salesforce-card:focus-visible {
+		transform: translateY(-2px);
+		box-shadow: 0 28px 82px rgba(8, 35, 55, 0.14);
+	}
+
 	.workflow-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
@@ -519,6 +573,7 @@ const audience = [
 	.workflow-card p,
 	.score-card p,
 	.training-card p,
+	.salesforce-card p,
 	.offer-section p,
 	.caution-section p {
 		margin-bottom: 0;
@@ -529,6 +584,7 @@ const audience = [
 		.audience-section,
 		.score-section,
 		.training-section,
+		.salesforce-section,
 		.caution-section,
 		.offer-section,
 		.workflow-grid {
