@@ -4,6 +4,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import AskProfessorTutus from '../components/AskProfessorTutus.astro';
 import { weeklyPicks } from '../data/weeklyPicks';
+import { thisWeek } from '../data/thisWeek';
 
 const pathways = [
 	{
@@ -196,6 +197,37 @@ const loopSteps = [
 						</article>
 					))
 				}
+			</div>
+		</section>
+
+		<section class="section week-section" aria-labelledby="week-title">
+			<div class="week-intro">
+				<p class="eyebrow">{thisWeek.weekOf}</p>
+				<h2 id="week-title">{thisWeek.title}</h2>
+				<p>{thisWeek.summary}</p>
+				<a href="/this-week/">Open the weekly guide</a>
+			</div>
+			<div class="week-grid">
+				<a class="week-card" href={thisWeek.lesson.href}>
+					<p class="card-kicker">{thisWeek.lesson.label}</p>
+					<h3>{thisWeek.lesson.title}</h3>
+					<p>{thisWeek.lesson.copy}</p>
+				</a>
+				<a class="week-card" href={thisWeek.article.href}>
+					<p class="card-kicker">{thisWeek.article.label}</p>
+					<h3>{thisWeek.article.title}</h3>
+					<p>{thisWeek.article.copy}</p>
+				</a>
+				<a class="week-card" href={thisWeek.signal.href}>
+					<p class="card-kicker">{thisWeek.signal.label}</p>
+					<h3>{thisWeek.signal.title}</h3>
+					<p>{thisWeek.signal.copy}</p>
+				</a>
+				<article class="week-card question-card">
+					<p class="card-kicker">{thisWeek.question.label}</p>
+					<h3>{thisWeek.question.title}</h3>
+					<p>{thisWeek.question.copy}</p>
+				</article>
 			</div>
 		</section>
 
@@ -989,6 +1021,66 @@ const loopSteps = [
 		transform: translateY(-1px);
 	}
 
+	.week-section {
+		display: grid;
+		grid-template-columns: minmax(260px, 0.7fr) minmax(0, 1.3fr);
+		gap: 28px;
+		align-items: start;
+	}
+
+	.week-intro {
+		position: sticky;
+		top: 150px;
+	}
+
+	.week-intro a {
+		display: inline-flex;
+		margin-top: 18px;
+		padding: 12px 14px;
+		border: 1px solid rgba(20, 127, 240, 0.2);
+		border-radius: 6px;
+		background: #ffffff;
+		color: #071a35;
+		text-decoration: none;
+		font-weight: 850;
+	}
+
+	.week-intro a:hover,
+	.week-intro a:focus-visible {
+		border-color: rgba(255, 122, 24, 0.48);
+		color: #ff7a18;
+		transform: translateY(-1px);
+	}
+
+	.week-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 14px;
+	}
+
+	.week-card {
+		display: grid;
+		align-content: start;
+		min-height: 220px;
+		padding: 24px;
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		border-radius: 8px;
+		background: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 18px 52px rgba(8, 35, 55, 0.06);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.week-card:hover,
+	.week-card:focus-visible {
+		border-color: rgba(20, 127, 240, 0.38);
+		transform: translateY(-2px);
+	}
+
+	.question-card {
+		border-left: 4px solid #ff7a18;
+	}
+
 	.newsletter-wrap {
 		padding-bottom: 0;
 	}
@@ -1046,7 +1138,8 @@ const loopSteps = [
 
 		.hero,
 		.framework-section,
-		.picks-heading {
+		.picks-heading,
+		.week-section {
 			grid-template-columns: 1fr;
 		}
 
@@ -1065,12 +1158,17 @@ const loopSteps = [
 			position: static;
 		}
 
+		.week-intro {
+			position: static;
+		}
+
 		.pathway-grid,
 		.feature-grid,
 		.loop-grid,
 		.loop-heading,
 		.principle-grid,
-		.pick-grid {
+		.pick-grid,
+		.week-grid {
 			grid-template-columns: 1fr;
 		}
 

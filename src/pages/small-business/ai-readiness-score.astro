@@ -1,0 +1,384 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import NewsletterSignup from '../../components/NewsletterSignup.astro';
+
+const scoreQuestions = [
+	{
+		text: 'Do you have one clear business task you want AI to help with?',
+		options: [
+			{ label: 'Yes, one specific workflow', points: 2 },
+			{ label: 'A few ideas, but not one priority', points: 1 },
+			{ label: 'Not yet', points: 0 },
+		],
+	},
+	{
+		text: 'Can a person review the AI output before it reaches a customer or affects money?',
+		options: [
+			{ label: 'Yes, review is built in', points: 2 },
+			{ label: 'Sometimes', points: 1 },
+			{ label: 'No, it would go straight out', points: 0 },
+		],
+	},
+	{
+		text: 'Do you know what customer, employee, or private business data should not be pasted into AI?',
+		options: [
+			{ label: 'Yes, we have clear rules', points: 2 },
+			{ label: 'Mostly, but it is informal', points: 1 },
+			{ label: 'No clear rules yet', points: 0 },
+		],
+	},
+	{
+		text: 'Is the task mostly drafting, summarizing, organizing, comparing, or brainstorming?',
+		options: [
+			{ label: 'Yes, it fits those strengths', points: 2 },
+			{ label: 'Partly', points: 1 },
+			{ label: 'No, it is mostly final judgment', points: 0 },
+		],
+	},
+	{
+		text: 'Would a wrong AI answer be easy to catch and fix?',
+		options: [
+			{ label: 'Yes, low risk and reviewable', points: 2 },
+			{ label: 'Maybe, depending on the mistake', points: 1 },
+			{ label: 'No, it could create real damage', points: 0 },
+		],
+	},
+	{
+		text: 'Do you know which tool settings control saving, sharing, or training on your prompts?',
+		options: [
+			{ label: 'Yes, we checked the settings', points: 2 },
+			{ label: 'Somewhat', points: 1 },
+			{ label: 'No, not yet', points: 0 },
+		],
+	},
+];
+---
+
+<Layout
+	title="AI Readiness Score | astutus.ai"
+	description="A short AI readiness score for small businesses deciding whether they are ready to use AI safely and usefully."
+>
+	<main class="score-shell">
+		<SiteHeader />
+
+		<header class="score-hero">
+			<div>
+				<p class="eyebrow">Small business score</p>
+				<h1>Find your AI readiness score.</h1>
+				<p>
+					A short checkup for small businesses and solo operators. Answer six questions and get a practical next step before you buy a tool, paste real data, or automate customer-facing work.
+				</p>
+			</div>
+			<aside class="score-note">
+				<p class="lesson-kicker">Professor Tutus’ rule</p>
+				<p>Useful AI starts with the right task, clean data, and a human review point.</p>
+			</aside>
+		</header>
+
+		<section class="score-module" aria-labelledby="score-title">
+			<div class="score-intro">
+				<p class="eyebrow">Quick checkup</p>
+				<h2 id="score-title">Six questions. One useful score.</h2>
+				<p>
+					This is not a certification. It is a fast way to see whether your first AI workflow is ready, risky, or needs clearer rules.
+				</p>
+			</div>
+
+			<form class="score-form" data-score-form data-max-score={scoreQuestions.length * 2}>
+				<div class="question-list">
+					{
+						scoreQuestions.map((question, index) => (
+							<fieldset class="score-question">
+								<legend>
+									<span>{index + 1}</span>
+									{question.text}
+								</legend>
+								<div class="option-list">
+									{question.options.map((option, optionIndex) => (
+										<label>
+											<input
+												type="radio"
+												name={`score-${index}`}
+												value={option.points}
+												checked={optionIndex === 1}
+											/>
+											<span>{option.label}</span>
+										</label>
+									))}
+								</div>
+							</fieldset>
+						))
+					}
+				</div>
+
+				<button type="submit">Calculate score</button>
+			</form>
+
+			<aside class="score-result" data-score-result aria-live="polite">
+				<p class="result-label">Your score</p>
+				<strong data-score-value>6 / 12</strong>
+				<h3 data-score-title>Getting organized</h3>
+				<p data-score-copy>
+					You have useful AI ideas, but you should define one workflow, data rules, and a review point before relying on it.
+				</p>
+				<a data-score-link href="/small-business/ai-security-training/">Take security training</a>
+			</aside>
+		</section>
+
+		<NewsletterSignup
+			context="ai-readiness-score"
+			kicker="Business AI"
+			title="Get practical AI checklists for small teams."
+			copy="A weekly Astutus note with safer workflows, useful prompts, and practical AI judgment for small businesses."
+		/>
+	</main>
+</Layout>
+
+<script is:inline>
+	document.querySelectorAll('[data-score-form]').forEach((form) => {
+		const result = document.querySelector('[data-score-result]');
+		const scoreValue = result?.querySelector('[data-score-value]');
+		const scoreTitle = result?.querySelector('[data-score-title]');
+		const scoreCopy = result?.querySelector('[data-score-copy]');
+		const scoreLink = result?.querySelector('[data-score-link]');
+
+		const updateScore = () => {
+			const checked = [...form.querySelectorAll('input:checked')];
+			const score = checked.reduce((total, input) => total + Number(input.value), 0);
+			const max = Number(form.dataset.maxScore);
+			let title = 'Getting organized';
+			let copy = 'You have useful AI ideas, but you should define one workflow, data rules, and a review point before relying on it.';
+			let href = '/small-business/ai-security-training/';
+			let label = 'Take security training';
+
+			if (score >= 10) {
+				title = 'Ready for a careful pilot';
+				copy = 'You have enough structure to test a low-risk AI workflow. Start small, keep human review, and document what works.';
+				href = '/small-business/ai-readiness-checklist/';
+				label = 'Use the checklist';
+			} else if (score <= 4) {
+				title = 'Start with guardrails';
+				copy = 'Before testing AI in real work, create simple rules for what not to paste, who reviews outputs, and which tasks are safe to try.';
+			}
+
+			if (scoreValue) scoreValue.textContent = `${score} / ${max}`;
+			if (scoreTitle) scoreTitle.textContent = title;
+			if (scoreCopy) scoreCopy.textContent = copy;
+			if (scoreLink) {
+				scoreLink.href = href;
+				scoreLink.textContent = label;
+			}
+		};
+
+		form.addEventListener('change', updateScore);
+		form.addEventListener('submit', (event) => {
+			event.preventDefault();
+			updateScore();
+			result?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+		});
+		updateScore();
+	});
+</script>
+
+<style>
+	.score-shell {
+		width: min(1120px, calc(100% - 32px));
+		margin: 0 auto;
+		padding: 18px 0 72px;
+	}
+
+	.score-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+		gap: 46px;
+		align-items: end;
+		padding: 82px 0 54px;
+	}
+
+	.eyebrow,
+	.lesson-kicker,
+	.result-label {
+		margin: 0 0 14px;
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 850;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.lesson-kicker {
+		color: #ff7a18;
+	}
+
+	h1,
+	h2,
+	h3,
+	p {
+		margin-top: 0;
+	}
+
+	h1 {
+		max-width: 860px;
+		margin-bottom: 20px;
+		color: #071a35;
+		font-size: clamp(48px, 7vw, 84px);
+		line-height: 0.98;
+	}
+
+	h2 {
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: clamp(34px, 5vw, 58px);
+		line-height: 1;
+	}
+
+	h3 {
+		margin-bottom: 12px;
+		color: #071a35;
+		font-size: 25px;
+		line-height: 1.1;
+	}
+
+	p,
+	legend,
+	label {
+		color: #4e5d73;
+		font-size: 17px;
+		line-height: 1.65;
+	}
+
+	.score-hero > div > p {
+		max-width: 780px;
+		font-size: 23px;
+		line-height: 1.4;
+	}
+
+	.score-note,
+	.score-module,
+	.score-question,
+	.score-result {
+		border: 1px solid rgba(103, 119, 143, 0.15);
+		background: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 20px 70px rgba(8, 35, 55, 0.07);
+	}
+
+	.score-note {
+		padding: 28px;
+		border-left: 4px solid #ff7a18;
+	}
+
+	.score-note p:last-child {
+		margin-bottom: 0;
+		color: #071a35;
+		font-size: 23px;
+		font-weight: 850;
+		line-height: 1.28;
+	}
+
+	.score-module {
+		display: grid;
+		grid-template-columns: minmax(240px, 0.55fr) minmax(0, 1.1fr) minmax(260px, 0.55fr);
+		gap: 22px;
+		align-items: start;
+		padding: 28px;
+	}
+
+	.score-intro {
+		position: sticky;
+		top: 150px;
+	}
+
+	.score-form,
+	.question-list,
+	.option-list {
+		display: grid;
+		gap: 12px;
+	}
+
+	.score-question {
+		margin: 0;
+		padding: 18px;
+	}
+
+	.score-question legend {
+		display: grid;
+		grid-template-columns: 34px minmax(0, 1fr);
+		gap: 12px;
+		margin-bottom: 12px;
+		color: #071a35;
+		font-weight: 850;
+	}
+
+	.score-question legend span {
+		display: grid;
+		width: 30px;
+		height: 30px;
+		place-items: center;
+		background: #eef6ff;
+		font-size: 14px;
+	}
+
+	label {
+		display: flex;
+		gap: 10px;
+		align-items: flex-start;
+		padding: 10px 12px;
+		background: #f8fbff;
+	}
+
+	input {
+		margin-top: 7px;
+		accent-color: #147ff0;
+	}
+
+	button,
+	.score-result a {
+		display: inline-flex;
+		width: fit-content;
+		align-items: center;
+		justify-content: center;
+		padding: 12px 14px;
+		border: 0;
+		background: #071a35;
+		color: #ffffff;
+		text-decoration: none;
+		font: inherit;
+		font-weight: 850;
+		cursor: pointer;
+	}
+
+	button:hover,
+	button:focus-visible,
+	.score-result a:hover,
+	.score-result a:focus-visible {
+		background: #ff7a18;
+	}
+
+	.score-result {
+		position: sticky;
+		top: 150px;
+		padding: 24px;
+		border-left: 4px solid #147ff0;
+	}
+
+	.score-result strong {
+		display: block;
+		margin-bottom: 14px;
+		color: #071a35;
+		font-size: 48px;
+		line-height: 1;
+	}
+
+	@media (max-width: 980px) {
+		.score-hero,
+		.score-module {
+			grid-template-columns: 1fr;
+		}
+
+		.score-intro,
+		.score-result {
+			position: static;
+		}
+	}
+</style>

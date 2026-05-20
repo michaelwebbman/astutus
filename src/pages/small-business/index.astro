@@ -60,9 +60,9 @@ const audience = [
 					where it can create risk, and how to start with practical workflows instead of hype.
 				</p>
 				<div class="hero-actions">
+					<a href="/small-business/ai-readiness-score/">Get your AI score</a>
 					<a href="/small-business/ai-readiness-checklist/">Read the checklist</a>
 					<a href="/small-business/ai-security-training/">Take security training</a>
-					<a href="#workflows">See workflows</a>
 				</div>
 			</div>
 			<aside class="business-note">
@@ -71,6 +71,23 @@ const audience = [
 				<p>“If AI touches a customer, a dollar, or a promise, keep a human in the loop.”</p>
 			</aside>
 		</header>
+
+		<section class="section score-section" aria-labelledby="score-title">
+			<div>
+				<p class="eyebrow">AI readiness score</p>
+				<h2 id="score-title">Not sure where to start? Get a quick score.</h2>
+				<p>
+					Answer six questions and get a practical recommendation: start with guardrails,
+					get organized, or run a careful low-risk pilot.
+				</p>
+			</div>
+			<a class="score-card" href="/small-business/ai-readiness-score/">
+				<span>2-minute checkup</span>
+				<h3>Find your AI readiness score.</h3>
+				<p>Built for small businesses deciding what to try, what to protect, and where human review belongs.</p>
+				<strong>Start the score</strong>
+			</a>
+		</section>
 
 		<section class="section audience-section" aria-labelledby="audience-title">
 			<div>
@@ -318,6 +335,8 @@ const audience = [
 	.business-note,
 	.workflow-card,
 	.audience-section,
+	.score-section,
+	.score-card,
 	.training-section,
 	.training-card,
 	.caution-section,
@@ -353,6 +372,7 @@ const audience = [
 	}
 
 	.audience-section,
+	.score-section,
 	.training-section,
 	.caution-section,
 	.offer-section {
@@ -364,6 +384,40 @@ const audience = [
 		background:
 			linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(238, 246, 255, 0.82)),
 			radial-gradient(circle at 100% 0%, rgba(255, 122, 24, 0.13), transparent 14rem);
+	}
+
+	.score-section {
+		background:
+			linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(248, 251, 255, 0.86)),
+			radial-gradient(circle at 100% 0%, rgba(20, 127, 240, 0.12), transparent 14rem);
+	}
+
+	.score-card {
+		display: grid;
+		gap: 12px;
+		padding: 26px;
+		background: rgba(255, 255, 255, 0.96);
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.score-card span {
+		color: #147ff0;
+		font-size: 13px;
+		font-weight: 900;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.score-card strong {
+		color: #071a35;
+		font-size: 15px;
+	}
+
+	.score-card:hover,
+	.score-card:focus-visible {
+		transform: translateY(-2px);
+		box-shadow: 0 28px 82px rgba(8, 35, 55, 0.14);
 	}
 
 	.training-section {
@@ -463,6 +517,7 @@ const audience = [
 
 	.business-note p:last-child,
 	.workflow-card p,
+	.score-card p,
 	.training-card p,
 	.offer-section p,
 	.caution-section p {
@@ -472,6 +527,7 @@ const audience = [
 	@media (max-width: 900px) {
 		.business-hero,
 		.audience-section,
+		.score-section,
 		.training-section,
 		.caution-section,
 		.offer-section,
